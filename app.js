@@ -1,0 +1,624 @@
+{
+  const FALLBACK = window.CASES || [];
+  const EMAIL = "clarissampc@gmail.com";
+  const LINKEDIN = "https://www.linkedin.com/in/clarissa-cosenza/";
+  const app = document.getElementById("app");
+  const TONES = [["violet", "Roxo"], ["pink", "Rosa"], ["blue", "Azul"], ["green", "Verde"], ["teal", "Verde-água"], ["amber", "Âmbar"]];
+
+  // ---------- state ----------
+  const state = {
+    db: null, assets: null, canEdit: false,
+    dbCases: null,          // array of {id, ...data} from the CMS, or null when not loaded
+    dbStatus: "loading",    // loading | ready | offline | error
+    editing: null,          // draft object while the editor is open
+    dirty: false,
+    notice: "",
+  };
+
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const safeUrl = (u) => { u = String(u ?? ""); return /^(assets\/[\w./-]+|\/_blob\/[\w.-]+)$/.test(u) ? u : ""; };
+  const tone = (t) => (TONES.some(([k]) => k === t) ? t : "violet");
+  const slugify = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80) || "case";
+  const clone = (o) => JSON.parse(JSON.stringify(o));
+
+  // All cases known (CMS when it has data, otherwise the built-in copy)
+  const allCases = () => {
+    if (state.dbCases && state.dbCases.length) return [...state.dbCases].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+    return FALLBACK.map((c, i) => ({ ...c, order: i, status: "published", featured: true, layout: c.slug === "bevents" ? "personas" : "padrao", legacyPath: c.slug === "fluxo-startups" ? "/fluxo_startups" : "/" + c.slug }));
+  };
+  const publicCases = () => allCases().filter((c) => c.status === "published" && c.featured !== false);
+  const findCase = (key) => allCases().find((c) => c.slug === key || (c.legacyPath || "").replace(/^\//, "") === key);
+  const caseHref = (c) => `#${encodeURIComponent(c.slug)}`;
+
+  // ---------- shared UI ----------
+  const icons = {
+    arrowUp: ["M12 19V5", "M5 12l7-7 7 7"], close: ["M18 6 6 18", "M6 6l12 12"],
+    zoomIn: ["M21 21l-4.3-4.3", "M11 8v6", "M8 11h6"], zoomOut: ["M21 21l-4.3-4.3", "M8 11h6"],
+  };
+  const icon = (name) => `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${name.startsWith("zoom") ? '<circle cx="11" cy="11" r="7"/>' : ""}${icons[name].map((d) => `<path d="${d}"/>`).join("")}</svg>`;
+
+  let zoomables = [];
+  const zoomable = (img, eager = false) => {
+    const url = safeUrl(img?.url); if (!url) return "";
+    const i = zoomables.push({ ...img, url }) - 1;
+    return `<button class="zoomable-image" type="button" data-zoom="${i}" aria-label="Ampliar: ${esc(img.alt)}"><img src="${url}" alt="${esc(img.alt)}" width="${+img.width || 1600}" height="${+img.height || 1000}" ${eager ? "" : 'loading="lazy"'} decoding="async"></button>`;
+  };
+
+  const header = () => `
+    <header class="site-header">
+      <a class="brand" href="#home">Home</a>
+      <nav aria-label="Navegação principal"><a href="#portfolio">Portfólio</a><a href="#about-me">Sobre mim</a>${state.canEdit ? '<a href="#admin" class="nav-admin">Gerenciar cases</a>' : ""}</nav>
+    </header>`;
+
+  const tagsHtml = (tags = [], hero = false) => tags.length ? `<ul class="case-tags ${hero ? "case-tags--hero" : ""}" aria-label="Tags do case">${tags.map((t) => `<li data-tone="${tone(t.tone)}">${esc(t.label)}</li>`).join("")}</ul>` : "";
+
+  const contact = ({ compact = false, home = false, small = false } = {}) => `
+    <section class="contact page-shell ${compact ? "contact--compact" : ""} ${home ? "contact--home" : ""}">
+      <div class="contact-copy">
+        <h2 ${small ? 'style="font-size:32px"' : ""}>${compact ? "Vamos trabalhar juntos!" : "Entre em contato"}</h2>
+        ${compact ? "" : "<p>Tem um projeto, uma ideia ou uma oportunidade em mente? Vamos conversar! Estou sempre aberta a trocar experiências, conhecer novos desafios e explorar possibilidades de colaboração.</p>"}
+      </div>
+      <div class="contact-actions" ${home ? 'style="align-items:center"' : ""}>
+        <a class="button button--dark" href="mailto:${EMAIL}?subject=Contato%20pelo%20portf%C3%B3lio">Envie um e-mail</a>
+        <a class="button button--outline" href="${LINKEDIN}" target="_blank" rel="noreferrer">Veja meu LinkedIn</a>
+      </div>
+    </section>`;
+
+  const grid = (heading = true) => {
+    const cs = publicCases();
+    return `
+    <main class="${heading ? "" : "grid-home-wrap"}">
+      ${heading ? '<section class="page-intro page-shell page-intro--compact"><h1>Portfolio</h1></section>' : ""}
+      <section class="portfolio-grid page-shell portfolio-grid--two ${heading ? "" : "portfolio-grid--home"}" aria-label="Projetos">
+        ${cs.length ? cs.map((c) => `
+          <a class="portfolio-card" href="${caseHref(c)}">
+            <div class="portfolio-image">${safeUrl(c.cover?.url) ? `<img src="${safeUrl(c.cover.url)}" alt="" width="${+c.cover.width || 1600}" height="${+c.cover.height || 1000}">` : ""}</div>
+            <div class="portfolio-meta"><h2>${esc(c.title)}</h2><span>${esc(c.year)}</span></div>
+            <p class="portfolio-description">${esc(c.summary)}</p>
+            ${tagsHtml(c.tags)}
+          </a>`).join("") : '<p class="empty-state">Nenhum case publicado ainda.</p>'}
+      </section>
+      ${heading ? contact() : ""}
+    </main>`;
+  };
+
+  const QUOTE = "“Design é, essencialmente, um ato de comunicação, que exige uma compreensão profunda da pessoa com quem o designer está se comunicando.”";
+  const pillars = [
+    ["Entre Design e Produto", "Acredito que boas soluções começam com boas perguntas. Gosto de investigar problemas antes de pensar em como resolvê-los."],
+    ["Entre o visual e o estratégico", "Minha formação em Design me ensinou a olhar para os detalhes, enquanto minha experiência com Produto ampliou minha visão sobre o todo."],
+    ["Sempre em experimentação", "Tenho curiosidade por novas tecnologias e pelo potencial da inteligência artificial para transformar a maneira como pensamos e desenvolvemos produtos."],
+  ];
+
+  const home = () => `
+    ${header()}
+    <section class="home-editorial page-shell">
+      <div class="home-editorial-profile py-36">
+        <div><h1>Clarissa Cosenza</h1><p class="home-editorial-location">Rio de Janeiro, Brasil</p></div>
+        <div class="home-editorial-portrait">${zoomable({ url: "assets/portrait.webp", alt: "Clarissa Cosenza sorrindo, em frente a uma parede amarela", width: 1145, height: 1400 }, true)}</div>
+        <div class="home-editorial-links"><a href="mailto:${EMAIL}">${EMAIL}</a><a href="${LINKEDIN}" target="_blank" rel="noreferrer">LinkedIn</a></div>
+      </div>
+      <div class="home-editorial-intro py-36">
+        <h2>Conecto experiência do usuário, estratégia e tecnologia para criar produtos digitais relevantes.</h2>
+        <p class="home-editorial-description">Trabalho na interseção entre Design e Produto, conectando experiência do usuário, estratégia e tecnologia para desenvolver soluções digitais relevantes.</p>
+        <a class="home-editorial-link" href="#portfolio">Conheça meu trabalho</a>
+      </div>
+      <div class="home-editorial-principles py-36">
+        <h2 class="home-editorial-label">alguns pilares</h2>
+        ${pillars.map(([t, p], i) => `<article><span>0${i + 1}</span><h3>${t}</h3><p>${p}</p></article>`).join("")}
+      </div>
+    </section>
+    <section class="quote quote--immersive page-shell" data-quote>
+      <blockquote aria-label="${esc(QUOTE)}">${QUOTE.split(" ").map((w) => `<span class="quote-word" aria-hidden="true">${esc(w)}</span>`).join("")}</blockquote>
+      <p class="quote-attribution">Don Norman — The Design of Everyday Things, <span>Tradução livre.</span></p>
+    </section>
+    ${grid(false)}
+    ${contact({ home: true })}`;
+
+  const experience = [
+    { date: "Mai 2025 – Atual", title: "Product Designer & Product Owner - Iniciativa fis", text: "Atuação como Product Designer no desenvolvimento e na evolução de produtos digitais internos e externos (web e mobile), conectando estratégia de produto, experiência do usuário e tecnologia em um ambiente ágil.", details: ["Liderança de design de um sistema de credenciamento utilizado em eventos com mais de 6.000 participantes, abrangendo definição de fluxos, interfaces, testes de usabilidade e colaboração com a equipe de desenvolvimento.", "Co-criação dos fluxos e interfaces do aplicativo B.Events, utilizado como suporte em eventos do setor de Saúde e Inovação, com cerca de 8.000 participantes.", "Contribuição para a evolução contínua de um ecossistema de produtos digitais para eventos."] },
+    { date: "Mai 2023 – Fev 2024", title: "Designer de marketing - Iniciativa fis", text: "Atuei como Designer na equipe de Marketing, desenvolvendo peças e campanhas de comunicação para diferentes projetos e públicos da Iniciativa FIS, antes de realizar uma transição interna para a área de Produtos Digitais." },
+    { date: "Dez 2021 – Mai 2022", title: "Designer gráfica freelancer - Estúdio Biabum", text: "Contribuí para projetos de identidade e comunicação de diferentes clientes, incluindo a identidade visual da loja da FARM no Le Bon Marché, em Paris, e o Relatório de Sustentabilidade da FARM." },
+  ];
+
+  const about = () => `
+    ${header()}
+    <main>
+      <section class="about-hero"><div class="page-shell">
+        <h1>Sobre mim</h1>
+        <div class="about-lead">
+          <img class="about-portrait" src="assets/ref/677111563b859006da078f2d78d1357907276bed.webp" alt="Retrato em preto e branco de Clarissa Cosenza" width="320" height="320">
+          <div><p>Sou Product Designer, com formação em Comunicação Visual e mestrado em Design pela UFRJ. Trabalho na interseção entre Design e Produto, conectando experiência do usuário, estratégia e tecnologia para desenvolver soluções digitais relevantes.</p><p>Minha experiência reúne UX/UI, gestão de produtos e colaboração com equipes multidisciplinares. Tenho interesse especial em inteligência artificial e em novas possibilidades para o desenvolvimento de produtos digitais.</p></div>
+        </div>
+      </div></section>
+      <section class="resume-section page-shell py-80"><h2>Experiência</h2><div class="timeline">
+        ${experience.map((e) => `<article><p class="eyebrow" style="font-size:12px">${e.date}</p><h3>${e.title}</h3><p>${e.text}</p>${e.details ? `<strong>Principais resultados e impactos:</strong><ul>${e.details.map((d) => `<li>${d}</li>`).join("")}</ul>` : ""}</article>`).join("")}
+      </div></section>
+      <section class="education page-shell py-80"><div><h2>Formação</h2>
+        <article><span>2022 · 2024</span><h3>Mestrado em Design</h3><p>Pós-Graduação em Design da Escola de Belas Artes da Universidade Federal do Rio de Janeiro (UFRJ)</p></article>
+        <article><span>2016 · 2021</span><h3>Graduação em Design &amp; Comunicação Visual</h3><p>Universidade Federal do Rio de Janeiro (UFRJ)</p></article>
+        <article><span>Jan 2019 · Ago 2019</span><h3>Intercâmbio Acadêmico</h3><p>Design e Multimédia da Universidade de Coimbra</p></article>
+      </div></section>
+      <section class="courses page-shell py-80"><h2>Cursos &amp; Licenças</h2><p>Minha formação complementar reúne cursos de UX/UI Design e Product Design, com foco em pesquisa com usuários, experiência digital, design de interfaces e processos de desenvolvimento de produtos.</p><ul><li>Muda Carreira | 2026 — Formação em UX Design</li><li>UX Design Institute x ESPM | 2025 — Professional Certificate in UX Design</li><li>Coderhouse | 2025 — Formação em UX Design</li></ul>
+        <div class="credential-gallery">
+          <a class="credential-link" href="https://ux-design.muda.la/" target="_blank" rel="noreferrer"><img class="square contain" src="assets/ref/credential-muda-carreira-square.webp" alt="Identidade visual da formação Muda Carreira" width="972" height="972"></a>
+          <img class="square" src="assets/ref/488662b3c6edf5f492289b640d084dcce82cdff7.webp" alt="UX Design Institute em parceria com a ESPM" width="739" height="739">
+          <a class="credential-link" href="https://app.coderhouse.com/login" target="_blank" rel="noreferrer"><img class="square" src="assets/ref/38e394289587bbc8736494d5deef91d52031ece6.webp" alt="Coderhouse" width="768" height="768"></a>
+        </div>
+      </section>
+      ${contact()}
+    </main>`;
+
+  const caseNav = (current) => {
+    const cs = publicCases();
+    const i = cs.findIndex((c) => c.id === current.id);
+    if (cs.length < 2 || i < 0) return "";
+    const pair = [cs[(i - 1 + cs.length) % cs.length], cs[(i + 1) % cs.length]];
+    return `<nav class="case-navigation page-shell" aria-label="Navegação entre cases">${pair.map((c, n) => `
+      <a href="${caseHref(c)}" class="case-navigation-card ${n ? "case-navigation-card--next" : ""}">
+        <span class="case-navigation-label">${n ? "Próximo case" : "Case anterior"}</span>
+        <div class="case-navigation-preview">${safeUrl(c.cover?.url) ? `<img src="${safeUrl(c.cover.url)}" alt="" loading="lazy">` : ""}</div>
+        <div class="case-navigation-title"><h2>${esc(c.title)}</h2><span>${esc(c.year)}</span></div>
+      </a>`).join("")}</nav>`;
+  };
+
+  const casePage = (c) => {
+    const personasLayout = c.layout === "personas";
+    const gallery = c.gallery || [];
+    const personas = personasLayout ? gallery.slice(0, 3) : [];
+    const features = personasLayout ? gallery.slice(3) : [];
+    const stream = personasLayout ? `
+      <div class="bevents-personas">${personas.map((it) => {
+        const [name, role] = (it.caption || it.alt || "").split(" — ");
+        return `<article>${zoomable({ ...it.image, alt: it.alt })}<h3>${esc(name)}</h3>${role ? `<span>${esc(role)}</span>` : ""}${it.description ? `<p>${esc(it.description)}</p>` : ""}</article>`;
+      }).join("")}</div>
+      ${features.length ? `<div class="bevents-feature-gallery">
+        <div class="bevents-gallery-heading"><p class="eyebrow">${esc(c.galleryEyebrow || "A experiência")}</p><h2>${esc(c.galleryTitle || "Do primeiro contato à conversa contínua")}</h2></div>
+        <div class="bevents-feature-grid">${features.map((it) => `<figure><div>${zoomable({ ...it.image, alt: it.alt })}</div><figcaption>${it.caption ? `<h3>${esc(it.caption)}</h3>` : ""}${it.description ? `<p>${esc(it.description)}</p>` : ""}</figcaption></figure>`).join("")}</div>
+      </div>` : ""}` : gallery.map((it) => `<figure>${zoomable({ ...it.image, alt: it.alt })}${it.caption ? `<figcaption>${esc(it.caption)}</figcaption>` : ""}</figure>`).join("");
+    const draftBar = c.status !== "published" ? `<div class="draft-bar page-shell">Rascunho: só quem edita o portfólio vê este case. <a href="#admin">Voltar ao painel</a></div>` : "";
+    return `
+      ${header()}
+      ${draftBar}
+      <main>
+        <section class="case-hero page-shell">
+          <p class="eyebrow">${esc(c.dateLabel)}</p><h1>${esc(c.title)}</h1><p class="case-subtitle">${esc(c.subtitle)}</p>
+          <div class="case-hero-cover">${zoomable(c.cover || {}, true)}</div>
+          ${tagsHtml(c.tags, true)}
+        </section>
+        <section class="case-copy page-shell">${(c.sections || []).map((s) => `<article class="case-text"><h2>${esc(s.title)}</h2><div>${(s.paragraphs || []).map((p) => `<p>${esc(p)}</p>`).join("")}</div></article>`).join("")}</section>
+        ${c.result ? `<p class="case-result page-shell">${esc(c.result)}</p>` : ""}
+        <section class="case-image-stream page-shell ${personasLayout ? "case-image-stream--bevents" : ""}">${stream}</section>
+        ${caseNav(c)}
+        ${contact({ compact: true, small: personasLayout })}
+      </main>`;
+  };
+
+  const notFound = () => `${header()}<main class="not-found page-shell"><p class="eyebrow">Erro 404</p><h1>Página não encontrada</h1><a class="button button--dark" href="#home">Voltar para a home</a></main>`;
+
+  // ---------- CMS: list ----------
+  const statusPill = (c) => c.status === "published" ? '<span class="pill pill--pub">Publicado</span>' : '<span class="pill pill--draft">Rascunho</span>';
+
+  const adminList = () => {
+    const cs = allCases();
+    const usingFallback = !(state.dbCases && state.dbCases.length);
+    return `
+      ${header()}
+      <main class="cms page-shell">
+        <div class="cms-head">
+          <div><p class="eyebrow">Portfólio</p><h1>Cases</h1><p class="cms-sub">Crie, organize e publique os cases exibidos no portfólio. A ordem aqui é a ordem do site.</p></div>
+          <button class="button button--dark" type="button" data-act="new">Novo case</button>
+        </div>
+        ${state.notice ? `<p class="cms-notice" role="status">${esc(state.notice)}</p>` : ""}
+        ${state.dbStatus === "offline" ? '<p class="cms-notice cms-notice--warn">Não foi possível conectar ao banco de dados ainda. As mudanças podem não ser salvas.</p>' : ""}
+        ${usingFallback && state.dbStatus === "ready" ? '<p class="cms-notice cms-notice--warn">O banco de dados está vazio: o site mostra a cópia original dos cases. Crie um case ou peça para o Claude importar os atuais.</p>' : ""}
+        <ol class="cms-list">
+          ${cs.map((c, i) => `
+            <li class="cms-row">
+              <div class="cms-thumb">${safeUrl(c.cover?.url) ? `<img src="${safeUrl(c.cover.url)}" alt="">` : ""}</div>
+              <div class="cms-info">
+                <strong>${esc(c.title) || "Sem título"}</strong>
+                <span>${esc(c.year)} · /${esc(c.slug)}</span>
+                <div class="cms-pills">${statusPill(c)}${c.featured === false ? '<span class="pill">Oculto da home</span>' : ""}</div>
+              </div>
+              <div class="cms-actions">
+                <button type="button" class="cms-icon" data-act="up" data-id="${esc(c.id)}" ${i === 0 || usingFallback ? "disabled" : ""} aria-label="Mover para cima">↑</button>
+                <button type="button" class="cms-icon" data-act="down" data-id="${esc(c.id)}" ${i === cs.length - 1 || usingFallback ? "disabled" : ""} aria-label="Mover para baixo">↓</button>
+                <a class="button button--outline button--sm" href="${caseHref(c)}">Ver</a>
+                <button type="button" class="button button--outline button--sm" data-act="edit" data-id="${esc(c.id)}" ${usingFallback ? "disabled" : ""}>Editar</button>
+              </div>
+            </li>`).join("")}
+        </ol>
+      </main>`;
+  };
+
+  // ---------- CMS: editor ----------
+  const field = (label, name, value, { textarea = false, hint = "", required = false, rows = 3 } = {}) => `
+    <label class="f"><span class="f-label">${label}${required ? " *" : ""}</span>
+      ${textarea ? `<textarea data-f="${name}" rows="${rows}">${esc(value)}</textarea>` : `<input data-f="${name}" value="${esc(value)}">`}
+      ${hint ? `<small>${hint}</small>` : ""}
+    </label>`;
+
+  const imgPicker = (img, path, label) => `
+    <div class="img-pick">
+      <div class="img-pick-prev">${safeUrl(img?.url) ? `<img src="${safeUrl(img.url)}" alt="">` : "<span>Sem imagem</span>"}</div>
+      <div class="img-pick-side">
+        <span class="f-label">${label}</span>
+        <label class="button button--outline button--sm file-btn">${safeUrl(img?.url) ? "Trocar imagem" : "Enviar imagem"}<input type="file" accept="image/*" data-upload="${path}" hidden></label>
+      </div>
+    </div>`;
+
+  const moveBtns = (list, i, kind) => `
+    <button type="button" class="cms-icon" data-act="mv" data-kind="${kind}" data-i="${i}" data-d="-1" ${i === 0 ? "disabled" : ""} aria-label="Mover para cima">↑</button>
+    <button type="button" class="cms-icon" data-act="mv" data-kind="${kind}" data-i="${i}" data-d="1" ${i === list.length - 1 ? "disabled" : ""} aria-label="Mover para baixo">↓</button>
+    <button type="button" class="cms-icon cms-icon--del" data-act="rm" data-kind="${kind}" data-i="${i}" aria-label="Remover">×</button>`;
+
+  const adminEdit = () => {
+    const d = state.editing;
+    return `
+      ${header()}
+      <main class="cms page-shell">
+        <div class="cms-head cms-head--sticky">
+          <div><a class="cms-back" href="#admin" data-act="back">← Cases</a><h1>${esc(d.title) || "Novo case"}</h1></div>
+          <div class="cms-head-actions">
+            <span class="cms-save-state">${state.saving ? "Salvando…" : state.dirty ? "Alterações não salvas" : "Tudo salvo"}</span>
+            ${d.id ? `<a class="button button--outline" href="${caseHref(d)}" data-act="preview">Ver case</a>` : ""}
+            <button class="button button--dark" type="button" data-act="save" ${state.saving ? "disabled" : ""}>Salvar</button>
+          </div>
+        </div>
+        ${state.notice ? `<p class="cms-notice" role="status">${esc(state.notice)}</p>` : ""}
+        <div class="cms-grid">
+          <div class="cms-main">
+            <section class="cms-card">
+              <h2>Informações</h2>
+              ${field("Título", "title", d.title, { required: true })}
+              ${field("URL", "slug", d.slug, { hint: "Endereço do case no site, ex.: bevents. Gerado a partir do título se ficar vazio." })}
+              <div class="f-row">${field("Ano", "year", d.year, { required: true })}${field("Data exibida no case", "dateLabel", d.dateLabel, { required: true, hint: "Ex.: Janeiro — 2026" })}</div>
+              ${field("Resumo do card", "summary", d.summary, { textarea: true, required: true })}
+              ${field("Subtítulo do case", "subtitle", d.subtitle, { textarea: true, required: true })}
+              ${imgPicker(d.cover, "cover", "Imagem de capa *")}
+              ${field("Texto alternativo da capa", "cover.alt", d.cover?.alt)}
+            </section>
+
+            <section class="cms-card">
+              <div class="cms-card-head"><h2>Tags</h2><button type="button" class="button button--outline button--sm" data-act="add" data-kind="tags">Adicionar tag</button></div>
+              ${(d.tags || []).length ? "" : '<p class="cms-empty">Nenhuma tag.</p>'}
+              ${(d.tags || []).map((t, i) => `
+                <div class="cms-item cms-item--inline">
+                  <input data-f="tags.${i}.label" value="${esc(t.label)}" placeholder="Texto" aria-label="Texto da tag">
+                  <select data-f="tags.${i}.tone" aria-label="Cor">${TONES.map(([k, l]) => `<option value="${k}" ${tone(t.tone) === k ? "selected" : ""}>${l}</option>`).join("")}</select>
+                  <span class="case-tags"><li data-tone="${tone(t.tone)}">${esc(t.label) || "Prévia"}</li></span>
+                  <div class="cms-item-actions">${moveBtns(d.tags, i, "tags")}</div>
+                </div>`).join("")}
+            </section>
+
+            <section class="cms-card">
+              <div class="cms-card-head"><h2>Seções de texto</h2><button type="button" class="button button--outline button--sm" data-act="add" data-kind="sections">Adicionar seção</button></div>
+              ${(d.sections || []).map((s, i) => `
+                <div class="cms-item">
+                  <div class="cms-item-top"><span class="cms-item-n">Seção ${i + 1}</span><div class="cms-item-actions">${moveBtns(d.sections, i, "sections")}</div></div>
+                  ${field("Título da seção", `sections.${i}.title`, s.title)}
+                  ${(s.paragraphs || []).map((p, j) => `
+                    <div class="cms-para">
+                      <textarea data-f="sections.${i}.paragraphs.${j}" rows="3" aria-label="Parágrafo ${j + 1}">${esc(p)}</textarea>
+                      <div class="cms-item-actions">${moveBtns(s.paragraphs, j, `sections.${i}.paragraphs`)}</div>
+                    </div>`).join("")}
+                  <button type="button" class="link-btn" data-act="add" data-kind="sections.${i}.paragraphs">+ Adicionar parágrafo</button>
+                </div>`).join("")}
+            </section>
+
+            <section class="cms-card">
+              <h2>Resultado em destaque</h2>
+              ${field("Frase de resultado (opcional)", "result", d.result, { textarea: true, hint: "Aparece grande e centralizada depois dos textos." })}
+            </section>
+
+            <section class="cms-card">
+              <div class="cms-card-head"><h2>Galeria</h2>
+                <label class="button button--outline button--sm file-btn">Adicionar imagens<input type="file" accept="image/*" multiple data-upload="gallery" hidden></label>
+              </div>
+              ${d.layout === "personas" ? '<p class="cms-hint">Layout com personas: as 3 primeiras imagens viram cards de persona (legenda no formato "Nome — Papel"); as demais formam a grade de telas.</p>' : ""}
+              ${(d.gallery || []).length ? "" : '<p class="cms-empty">Nenhuma imagem na galeria.</p>'}
+              ${(d.gallery || []).map((g, i) => `
+                <div class="cms-item cms-gal">
+                  <div class="cms-gal-prev">${safeUrl(g.image?.url) ? `<img src="${safeUrl(g.image.url)}" alt="">` : ""}</div>
+                  <div class="cms-gal-fields">
+                    <div class="cms-item-top"><span class="cms-item-n">Imagem ${i + 1}${d.layout === "personas" && i < 3 ? " · persona" : ""}</span><div class="cms-item-actions">${moveBtns(d.gallery, i, "gallery")}</div></div>
+                    ${field("Texto alternativo", `gallery.${i}.alt`, g.alt, { required: true })}
+                    ${field("Legenda (opcional)", `gallery.${i}.caption`, g.caption)}
+                    ${field("Descrição (opcional)", `gallery.${i}.description`, g.description, { textarea: true, rows: 2 })}
+                  </div>
+                </div>`).join("")}
+            </section>
+          </div>
+
+          <aside class="cms-side">
+            <section class="cms-card">
+              <h2>Publicação</h2>
+              <label class="f"><span class="f-label">Status</span>
+                <select data-f="status"><option value="draft" ${d.status !== "published" ? "selected" : ""}>Rascunho</option><option value="published" ${d.status === "published" ? "selected" : ""}>Publicado</option></select>
+              </label>
+              <label class="check"><input type="checkbox" data-f="featured" ${d.featured !== false ? "checked" : ""}> Exibir na home e no portfólio</label>
+              <label class="f"><span class="f-label">Layout da galeria</span>
+                <select data-f="layout"><option value="padrao" ${d.layout !== "personas" ? "selected" : ""}>Imagens em sequência</option><option value="personas" ${d.layout === "personas" ? "selected" : ""}>Personas + grade de telas</option></select>
+              </label>
+              ${d.layout === "personas" ? field("Chamada da grade", "galleryEyebrow", d.galleryEyebrow ?? "A experiência") + field("Título da grade", "galleryTitle", d.galleryTitle ?? "Do primeiro contato à conversa contínua") : ""}
+              ${field("URL antiga (opcional)", "legacyPath", d.legacyPath, { hint: "Mantém links já divulgados, como /bevents." })}
+            </section>
+            ${d.id ? `<section class="cms-card cms-danger">
+              <h2>Excluir case</h2>
+              ${state.confirmDelete ? `<p>Tem certeza? O case some do site e não dá para desfazer.</p><div class="cms-row-btns"><button type="button" class="button button--danger button--sm" data-act="delete-yes">Excluir</button><button type="button" class="button button--outline button--sm" data-act="delete-no">Cancelar</button></div>` : `<button type="button" class="button button--outline button--sm" data-act="delete">Excluir este case</button>`}
+            </section>` : ""}
+          </aside>
+        </div>
+      </main>`;
+  };
+
+  // path helpers for the draft object
+  const getAt = (obj, path) => path.split(".").reduce((o, k) => (o == null ? o : o[k]), obj);
+  const setAt = (obj, path, val) => {
+    const ks = path.split("."); let o = obj;
+    ks.slice(0, -1).forEach((k, i) => { if (o[k] == null) o[k] = /^\d+$/.test(ks[i + 1]) ? [] : {}; o = o[k]; });
+    o[ks[ks.length - 1]] = val;
+  };
+
+  const blankCase = () => ({
+    title: "", slug: "", year: String(new Date().getFullYear()), dateLabel: "", summary: "", subtitle: "",
+    cover: null, tags: [], sections: [{ title: "Contexto", paragraphs: [""] }, { title: "Problema", paragraphs: [""] }, { title: "Solução", paragraphs: [""] }],
+    result: "", gallery: [], status: "draft", featured: true, layout: "padrao", legacyPath: "",
+  });
+
+  // ---------- image upload ----------
+  const loadImg = (src) => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; });
+  const prepareImage = async (file) => {
+    const objUrl = URL.createObjectURL(file);
+    try {
+      const im = await loadImg(objUrl);
+      let w = im.naturalWidth, h = im.naturalHeight, blob = file;
+      const MAX = 2400;
+      if (!/svg|gif/.test(file.type) && (Math.max(w, h) > MAX || file.size > 2.5e6)) {
+        const s = Math.min(1, MAX / Math.max(w, h));
+        const c = document.createElement("canvas"); c.width = Math.round(w * s); c.height = Math.round(h * s);
+        c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+        blob = await new Promise((r) => c.toBlob(r, "image/webp", 0.85)) || file;
+        w = c.width; h = c.height;
+      }
+      return { blob, width: w, height: h };
+    } finally { URL.revokeObjectURL(objUrl); }
+  };
+  const uploadImage = async (file) => {
+    const { blob, width, height } = await prepareImage(file);
+    const r = await state.assets.upload(blob);
+    return { url: "/_blob/" + r.id, assetId: r.id, width, height };
+  };
+
+  // ---------- CMS actions ----------
+  const setNotice = (msg) => { state.notice = msg; };
+  const markDirty = () => { state.dirty = true; const el = app.querySelector(".cms-save-state"); if (el) el.textContent = "Alterações não salvas"; };
+
+  const validate = (d) => {
+    const miss = [];
+    if (!d.title.trim()) miss.push("título");
+    if (!String(d.year).trim()) miss.push("ano");
+    if (!d.dateLabel.trim()) miss.push("data exibida");
+    if (!d.summary.trim()) miss.push("resumo");
+    if (!d.subtitle.trim()) miss.push("subtítulo");
+    if (!safeUrl(d.cover?.url)) miss.push("imagem de capa");
+    return miss;
+  };
+
+  const cleanForSave = (d) => {
+    const out = clone(d);
+    delete out.id;
+    out.slug = slugify(out.slug || out.title);
+    out.tags = (out.tags || []).filter((t) => t.label?.trim()).map((t) => ({ label: t.label.trim(), tone: tone(t.tone) }));
+    out.sections = (out.sections || []).map((s) => ({ title: (s.title || "").trim(), paragraphs: (s.paragraphs || []).map((p) => p.trim()).filter(Boolean) })).filter((s) => s.title || s.paragraphs.length);
+    out.gallery = (out.gallery || []).filter((g) => safeUrl(g.image?.url)).map((g) => ({ image: g.image, alt: (g.alt || "").trim() || "Tela do projeto", caption: (g.caption || "").trim() || null, description: (g.description || "").trim() || null }));
+    out.result = (out.result || "").trim() || null;
+    out.legacyPath = (out.legacyPath || "").trim() || null;
+    out.updatedAt = new Date().toISOString();
+    return out;
+  };
+
+  const save = async () => {
+    const d = state.editing;
+    const miss = validate(d);
+    if (miss.length) { setNotice("Falta preencher: " + miss.join(", ") + "."); render(); return; }
+    const data = cleanForSave(d);
+    const clash = allCases().find((c) => c.slug === data.slug && c.id !== d.id);
+    if (clash) { setNotice(`Já existe um case com a URL "${data.slug}". Escolha outra.`); render(); return; }
+    let id = d.id;
+    if (!id) {
+      id = data.slug; let n = 2;
+      while ((state.dbCases || []).some((c) => c.id === id)) id = `${data.slug}-${n++}`;
+      data.order = Math.max(-1, ...(state.dbCases || []).map((c) => c.order ?? 0)) + 1;
+    } else data.order = d.order ?? 0;
+    state.saving = true; render();
+    try {
+      await state.db.doc(`cases/${id}`).set(data);
+      state.editing = { ...clone(data), id };
+      state.dirty = false;
+      setNotice(data.status === "published" ? "Salvo e publicado." : "Salvo como rascunho.");
+    } catch (e) {
+      setNotice(e?.code === "invalid_argument" ? "Você não tem permissão para salvar, ou o case ficou grande demais." : "Não foi possível salvar agora. Tente de novo em instantes.");
+    }
+    state.saving = false; render();
+  };
+
+  const moveCase = async (id, dir) => {
+    const cs = allCases(); const i = cs.findIndex((c) => c.id === id); const j = i + dir;
+    if (i < 0 || j < 0 || j >= cs.length) return;
+    try {
+      // re-number everything so orders are unique, then swap the two
+      const order = cs.map((c) => c.id); [order[i], order[j]] = [order[j], order[i]];
+      for (let k = 0; k < order.length; k++) {
+        const c = cs.find((x) => x.id === order[k]);
+        if (c.order !== k) await state.db.doc(`cases/${c.id}`).update({ order: k });
+      }
+    } catch { setNotice("Não foi possível reordenar agora."); render(); }
+  };
+
+  const del = async () => {
+    const id = state.editing?.id; if (!id) return;
+    try {
+      await state.db.doc(`cases/${id}`).delete();
+      state.editing = null; state.dirty = false; state.confirmDelete = false;
+      setNotice("Case excluído."); location.hash = "#admin"; render();
+    } catch { setNotice("Não foi possível excluir agora."); render(); }
+  };
+
+  app.addEventListener("input", (e) => {
+    const f = e.target.dataset?.f; if (!f || !state.editing) return;
+    const val = e.target.type === "checkbox" ? e.target.checked : e.target.value;
+    setAt(state.editing, f, val);
+    markDirty();
+    if (f === "title") { const h = app.querySelector(".cms-head h1"); if (h) h.textContent = val || "Novo case"; }
+    if (/^tags\.\d+\.label$/.test(f)) { const li = e.target.parentElement.querySelector(".case-tags li"); if (li) li.textContent = val || "Prévia"; }
+  });
+  app.addEventListener("change", async (e) => {
+    const f = e.target.dataset?.f;
+    if (f && state.editing && (f === "layout" || f === "status" || /\.tone$/.test(f))) { render(); return; }
+    const up = e.target.dataset?.upload; if (!up || !state.editing) return;
+    const files = [...e.target.files]; if (!files.length) return;
+    if (!state.assets) { setNotice("Envio de imagens indisponível nesta visualização."); render(); return; }
+    setNotice(`Enviando ${files.length} imagem${files.length > 1 ? "ns" : ""}…`); render();
+    try {
+      for (const file of files) {
+        const img = await uploadImage(file);
+        if (up === "cover") state.editing.cover = { ...img, alt: state.editing.cover?.alt || `${state.editing.title} — imagem de capa` };
+        else (state.editing.gallery ||= []).push({ image: img, alt: "Tela do projeto", caption: "", description: "" });
+      }
+      markDirty(); setNotice("Imagem enviada. Lembre de salvar.");
+    } catch { setNotice("Não foi possível enviar a imagem. Use JPG, PNG ou WebP de até 20 MB."); }
+    render();
+  });
+
+  app.addEventListener("click", async (e) => {
+    const z = e.target.closest("[data-zoom]"); if (z) return openLightbox(zoomables[+z.dataset.zoom]);
+    const b = e.target.closest("[data-act]"); if (!b) return;
+    const act = b.dataset.act, d = state.editing;
+    if (act === "new") { e.preventDefault(); state.editing = blankCase(); state.dirty = false; state.notice = ""; location.hash = "#admin-edit"; return; }
+    if (act === "edit") { const c = (state.dbCases || []).find((x) => x.id === b.dataset.id); if (!c) return; state.editing = clone(c); state.dirty = false; state.notice = ""; state.confirmDelete = false; location.hash = "#admin-edit"; return; }
+    if (act === "up" || act === "down") return moveCase(b.dataset.id, act === "up" ? -1 : 1);
+    if ((act === "back" || act === "preview") && state.dirty) {
+      e.preventDefault(); setNotice("Você tem alterações não salvas. Salve antes de sair, ou clique de novo para sair sem salvar."); state.dirty = false; render(); return;
+    }
+    if (!d) return;
+    if (act === "save") return save();
+    if (act === "delete") { state.confirmDelete = true; render(); return; }
+    if (act === "delete-no") { state.confirmDelete = false; render(); return; }
+    if (act === "delete-yes") return del();
+    const kind = b.dataset.kind;
+    if (act === "add") {
+      const list = getAt(d, kind) || []; if (!getAt(d, kind)) setAt(d, kind, list);
+      list.push(kind === "tags" ? { label: "", tone: "violet" } : kind === "sections" ? { title: "", paragraphs: [""] } : "");
+      markDirty(); render(); return;
+    }
+    if (act === "mv" || act === "rm") {
+      const list = getAt(d, kind), i = +b.dataset.i;
+      if (act === "rm") list.splice(i, 1);
+      else { const j = i + +b.dataset.d; [list[i], list[j]] = [list[j], list[i]]; }
+      markDirty(); render();
+    }
+  });
+  addEventListener("beforeunload", (e) => { if (state.dirty) { e.preventDefault(); e.returnValue = ""; } });
+
+  // ---------- lightbox ----------
+  const lightbox = document.getElementById("lightbox");
+  let zoomed = false;
+  function openLightbox(img) {
+    if (!img) return;
+    zoomed = false;
+    lightbox.innerHTML = `
+      <button class="lightbox-zoom" type="button" aria-label="Ampliar imagem" title="Ampliar">${icon("zoomIn")}</button>
+      <button class="lightbox-close" type="button" aria-label="Fechar imagem ampliada" title="Fechar">${icon("close")}</button>
+      <div class="lightbox-stage"><img src="${img.url}" alt="${esc(img.alt)}"></div>`;
+    lightbox.hidden = false; document.body.style.overflow = "hidden";
+    lightbox.querySelector(".lightbox-close").focus();
+  }
+  const closeLightbox = () => { if (lightbox.hidden) return; lightbox.hidden = true; lightbox.innerHTML = ""; document.body.style.overflow = ""; };
+  const toggleZoom = () => {
+    zoomed = !zoomed;
+    lightbox.querySelector(".lightbox-stage img").classList.toggle("lightbox-image--zoomed", zoomed);
+    const b = lightbox.querySelector(".lightbox-zoom");
+    b.innerHTML = icon(zoomed ? "zoomOut" : "zoomIn");
+    b.setAttribute("aria-label", zoomed ? "Reduzir imagem" : "Ampliar imagem"); b.title = zoomed ? "Reduzir" : "Ampliar";
+  };
+  lightbox.addEventListener("click", (e) => {
+    if (e.target.closest(".lightbox-zoom") || e.target.closest(".lightbox-stage img")) return toggleZoom();
+    if (e.target.closest(".lightbox-close")) return closeLightbox();
+    if (e.target.closest(".lightbox-stage")) return;
+    closeLightbox();
+  });
+  addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
+
+  const animateQuote = () => {
+    const section = app.querySelector("[data-quote]");
+    if (!section || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const els = [...section.querySelectorAll(".quote-word, .quote-attribution")];
+    els.forEach((el) => (el.style.opacity = 0));
+    const quoteObs = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      els.forEach((el, i) => el.animate(
+        [{ opacity: 0, transform: "translateY(28px)", filter: "blur(6px)" }, { opacity: 1, transform: "translateY(0)", filter: "blur(0)" }],
+        { duration: 620, delay: i * 55, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }));
+      quoteObs.disconnect();
+    }, { threshold: 0.35 });
+    quoteObs.observe(section);
+  };
+
+  // ---------- router ----------
+  let lastRoute = null;
+  function render() {
+    const route = decodeURIComponent(location.hash.replace(/^#\/?/, "")).split("?")[0].replace(/\/$/, "") || "home";
+    const sameRoute = route === lastRoute;
+    const y = scrollY;
+    zoomables = [];
+    let html, title = "Clarissa Cosenza";
+    if (route === "home") html = home();
+    else if (route === "portfolio") { html = header() + grid(true); title = "Portfólio — Clarissa Cosenza"; }
+    else if (route === "about-me") { html = about(); title = "Sobre mim — Clarissa Cosenza"; }
+    else if (route === "admin" || route === "admin-edit") {
+      title = "Gerenciar cases — Clarissa Cosenza";
+      if (!state.canEdit) html = `${header()}<main class="cms page-shell"><h1>Gerenciar cases</h1><p class="cms-sub">${state.dbStatus === "loading" ? "Carregando…" : "Este painel só aparece para quem pode editar o portfólio."}</p></main>`;
+      else if (route === "admin-edit" && state.editing) html = adminEdit();
+      else { if (route === "admin-edit") { location.hash = "#admin"; return; } state.editing = null; html = adminList(); }
+    } else {
+      const c = findCase(route);
+      const visible = c && (c.status === "published" || state.canEdit);
+      html = visible ? casePage(c) : notFound();
+      if (visible) title = `${c.title} — Clarissa Cosenza`;
+    }
+    if (!sameRoute) closeLightbox();
+    app.innerHTML = html;
+    document.title = title;
+    scrollTo(0, sameRoute ? y : 0);
+    if (!sameRoute) animateQuote();
+    lastRoute = route;
+  }
+  addEventListener("hashchange", () => { if (!location.hash.startsWith("#admin")) { state.notice = ""; } render(); });
+  render();
+
+  // ---------- scroll to top ----------
+  const toTop = document.getElementById("to-top");
+  toTop.innerHTML = icon("arrowUp");
+  const upd = () => { const v = scrollY > 140; toTop.classList.toggle("scroll-to-top--visible", v); toTop.tabIndex = v ? 0 : -1; };
+  addEventListener("scroll", upd, { passive: true }); upd();
+  toTop.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
+
+  // ---------- connect to the CMS ----------
+  const editingNow = () => location.hash === "#admin-edit";
+  (async () => {
+    if (!window.claude?.use) { state.dbStatus = "offline"; return; }
+    const [db, user, assets] = await Promise.all([claude.use("db"), claude.use("user"), claude.use("assets")]);
+    state.assets = assets;
+    state.canEdit = !!(user && (await user.canEdit()));
+    if (!db) { state.dbStatus = "offline"; render(); return; }
+    state.db = db;
+    const timer = setTimeout(() => { if (state.dbStatus === "loading") { state.dbStatus = "offline"; if (!editingNow()) render(); } }, 10000);
+    db.collection("cases").onSnapshot((snap) => {
+      state.dbCases = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      if (!snap.metadata.fromCache) { clearTimeout(timer); state.dbStatus = "ready"; }
+      if (!editingNow()) render();
+    }, () => { clearTimeout(timer); state.dbStatus = "error"; if (!editingNow()) render(); });
+    if (!editingNow()) render();
+  })();
+}
