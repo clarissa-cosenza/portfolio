@@ -72,7 +72,7 @@
       <section class="portfolio-grid page-shell portfolio-grid--two ${heading ? "" : "portfolio-grid--home"}" aria-label="Projetos">
         ${cs.length ? cs.map((c) => `
           <a class="portfolio-card" href="${caseHref(c)}">
-            <div class="portfolio-image">${safeUrl(c.cover?.url) ? `<img src="${safeUrl(c.cover.url)}" alt="" width="${+c.cover.width || 1600}" height="${+c.cover.height || 1000}">` : ""}</div>
+            <div class="portfolio-image">${(() => { const im = safeUrl(c.cardImage?.url) ? c.cardImage : c.cover; return safeUrl(im?.url) ? `<img src="${safeUrl(im.url)}" alt="" width="${+im.width || 1600}" height="${+im.height || 1000}">` : ""; })()}</div>
             <div class="portfolio-meta"><h2>${esc(c.title)}</h2><span>${esc(c.year)}</span></div>
             <p class="portfolio-description">${esc(c.summary)}</p>
             ${tagsHtml(c.tags)}
@@ -277,6 +277,8 @@
               ${field("Subtítulo do case", "subtitle", d.subtitle, { textarea: true, required: true })}
               ${imgPicker(d.cover, "cover", "Imagem de capa *")}
               ${field("Texto alternativo da capa", "cover.alt", d.cover?.alt)}
+              ${imgPicker(d.cardImage, "cardImage", "Imagem do card (home e portfólio, quadrada)")}
+              ${safeUrl(d.cardImage?.url) ? '<button type="button" class="link-btn" data-act="clear-card">Remover imagem do card (usar a capa)</button>' : '<small class="cms-empty">Opcional. Sem ela, o card usa a imagem de capa recortada.</small>'}
             </section>
 
             <section class="cms-card">
@@ -483,7 +485,8 @@
     try {
       for (const file of files) {
         const img = await uploadImage(file);
-        if (up === "cover") state.editing.cover = { ...img, alt: state.editing.cover?.alt || `${state.editing.title} — imagem de capa` };
+        if (up === "cardImage") state.editing.cardImage = { ...img, alt: "" };
+        else if (up === "cover") state.editing.cover = { ...img, alt: state.editing.cover?.alt || `${state.editing.title} — imagem de capa` };
         else (state.editing.gallery ||= []).push({ image: img, alt: "Tela do projeto", caption: "", description: "" });
       }
       markDirty(); setNotice("Imagem enviada. Lembre de salvar.");
@@ -503,6 +506,7 @@
     }
     if (!d) return;
     if (act === "save") return save();
+    if (act === "clear-card") { d.cardImage = null; markDirty(); render(); return; }
     if (act === "delete") { state.confirmDelete = true; render(); return; }
     if (act === "delete-no") { state.confirmDelete = false; render(); return; }
     if (act === "delete-yes") return del();

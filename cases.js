@@ -50,6 +50,7 @@ window.CASES = [
     summary: "Redesenho da etapa de identificação da bilheteria para eliminar decisões desnecessárias e reduzir barreiras durante a compra de ingressos.",
     subtitle: "Otimizando a experiência de compra e reduzindo barreiras na jornada de aquisição de ingressos.",
     cover: { url: "assets/ref/ticket-cover.webp", width: 3840, height: 3840, alt: "Capa do case Fluxo de check-out — Bilheteria de ingressos" },
+    cardImage: { url: "assets/ref/ticket-cover.webp", width: 3840, height: 3840, alt: "" },
     tags: [{ label: "Web", tone: "blue" }, { label: "UX/UI Design", tone: "violet" }, { label: "Checkout", tone: "green" }, { label: "Autenticação", tone: "teal" }],
     sections: [
       { title: "Contexto", paragraphs: [
@@ -81,6 +82,7 @@ window.CASES = [
     summary: "Fluxo integrado de candidatura e avaliação que centralizou inscrições, critérios de seleção e decisões da equipe responsável pela fswk26.",
     subtitle: "Desenvolvimento de uma experiência digital integrada para inscrição, recebimento e avaliação de candidaturas de startups interessadas em expor suas soluções na fswk26.",
     cover: { url: "assets/ref/aa602512aa8bd0d320ffc864116c7473a6df822c.webp", width: 3840, height: 2160, alt: "Capa do case Formulário de startups" },
+    cardImage: { url: "assets/ref/startups-card.webp", width: 3840, height: 3840, alt: "" },
     tags: [{ label: "Web", tone: "blue" }, { label: "Formulário", tone: "amber" }, { label: "Design system", tone: "pink" }, { label: "Ferramenta interna", tone: "teal" }],
     sections: [
       { title: "Contexto", paragraphs: [
