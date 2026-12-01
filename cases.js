@@ -22,8 +22,8 @@ window.CASES = [
     ],
     result: null,
     gallery: [
-      g("c68d1d5f3a7cb90ee3a3fa1f5e5a6b36d7128d57.webp", 3840, 2160, "Persona Dr. Alexandre", "Dr. Alexandre — Médico, 35 anos", "Especialista que busca na tecnologia formas de superar ineficiências e acompanha startups de saúde."),
-      g("dfe1632aa4e4f3de88e77af8286c0070876761b6.webp", 2731, 4096, "Persona Dulce", "Dulce — Enfermeira, 60 anos", "Referência na equipe e especialista em resolver problemas com poucos recursos, motivada pelo cuidado e pela troca de conhecimento."),
+      g("c68d1d5f3a7cb90ee3a3fa1f5e5a6b36d7128d57.webp", 3840, 2160, "Persona Dr. Alexandre", "Dr. Alexandre — Médico, 25 anos", "Especialista que busca na tecnologia formas de superar ineficiências e acompanha startups de saúde."),
+      g("dfe1632aa4e4f3de88e77af8286c0070876761b6.webp", 2731, 4096, "Persona Dulce", "Dulce — Enfermeira, 40 anos", "Referência na equipe e especialista em resolver problemas com poucos recursos, motivada pelo cuidado e pela troca de conhecimento."),
       g("dd6fb2c00a000ab635fcff7f0d33c04ace8c4275.webp", 2370, 4096, "Persona Ricardo", "Ricardo — C-Level, 55 anos", "Diretor de uma grande farmacêutica, focado em decisões estratégicas e conexões que gerem parcerias."),
       chat("d0c4d7b076e4b14ac209716bf0b5428620790f28.webp", "Empty state — usuário sem conexões"),
       chat("eb06b5e5ced8f40e944f75a19963b7070014968f.webp", "Empty state — usuário com conexões, mas sem conversas"),
