@@ -84,9 +84,9 @@
 
   const QUOTE = "“Design é, essencialmente, um ato de comunicação, que exige uma compreensão profunda da pessoa com quem o designer está se comunicando.”";
   const pillars = [
-    ["Entre Design e Produto", "Acredito que boas soluções começam com boas perguntas. Gosto de investigar problemas antes de pensar em como resolvê-los."],
-    ["Entre o visual e o estratégico", "Minha formação em Design me ensinou a olhar para os detalhes, enquanto minha experiência com Produto ampliou minha visão sobre o todo."],
-    ["Sempre em experimentação", "Tenho curiosidade por novas tecnologias e pelo potencial da inteligência artificial para transformar a maneira como pensamos e desenvolvemos produtos."],
+    ["Pensamento crítico", "Acredito que boas soluções começam com boas perguntas. Tenho interesse pela investigação e pelo questionamento de premissas desde a graduação, quando fui aluna de Iniciação Científica. Esse interesse me levou ao mestrado em Design pela Universidade Federal do Rio de Janeiro (UFRJ), experiência que fortaleceu meu olhar analítico e minha capacidade de aprofundar problemas antes de propor caminhos."],
+    ["Design como ferramenta de comunicação", "Minha formação em Design me ensinou a pensar visualmente e a transformar ideias em mensagens compreensíveis. Vejo o desenho não apenas como uma forma de expressão, mas como uma ferramenta para organizar pensamentos, comunicar conceitos e aproximar diferentes pessoas em torno de uma mesma ideia."],
+    ["Aprendizado contínuo", "Minha transição do Design para Produto ampliou minha maneira de enxergar o trabalho. Passei a considerar não apenas a experiência e a interface, mas também a estratégia, os objetivos de negócio e a viabilidade das soluções. Tenho curiosidade por novos conhecimentos e tecnologias que me ajudem a expandir perspectivas e possibilidades."],
   ];
 
   const home = () => `
