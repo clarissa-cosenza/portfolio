@@ -174,7 +174,13 @@
       ${features.length ? `<div class="bevents-feature-gallery">
         <div class="bevents-gallery-heading"><p class="eyebrow">${esc(c.galleryEyebrow || "A experiência")}</p><h2>${esc(c.galleryTitle || "Do primeiro contato à conversa contínua")}</h2></div>
         <div class="bevents-feature-grid">${features.map((it) => `<figure><div>${zoomable({ ...it.image, alt: it.alt })}</div><figcaption>${it.caption ? `<h3>${esc(it.caption)}</h3>` : ""}${it.description ? `<p>${esc(it.description)}</p>` : ""}</figcaption></figure>`).join("")}</div>
-      </div>` : ""}` : gallery.map((it) => `<figure>${zoomable({ ...it.image, alt: it.alt })}${it.caption ? `<figcaption>${esc(it.caption)}</figcaption>` : ""}</figure>`).join("");
+      </div>` : ""}` : gallery.map((it) => {
+      const desktop = `${zoomable({ ...it.image, alt: it.alt })}${it.caption ? `<figcaption>${esc(it.caption)}</figcaption>` : ""}`;
+      const mobile = (it.mobile || []).filter((m) => safeUrl(m.image?.url));
+      if (!mobile.length) return `<figure>${desktop}</figure>`;
+      // Small screens get the slide split into readable pieces; large screens keep the full slide
+      return `<figure class="has-mobile"><div class="gallery-desktop">${desktop}</div><div class="gallery-mobile">${it.caption ? `<p class="gallery-mobile-title">${esc(it.caption)}</p>` : ""}${mobile.map((m) => `<div class="gallery-mobile-item">${zoomable({ ...m.image, alt: m.image.alt || it.alt })}${m.caption ? `<p class="gallery-mobile-caption">${esc(m.caption)}</p>` : ""}</div>`).join("")}</div></figure>`;
+    }).join("");
     const draftBar = c.status !== "published" ? `<div class="draft-bar page-shell">Rascunho: só quem edita o portfólio vê este case. <a href="#admin">Voltar ao painel</a></div>` : "";
     return `
       ${header()}
@@ -413,7 +419,7 @@
     out.slug = slugify(out.slug || out.title);
     out.tags = (out.tags || []).filter((t) => t.label?.trim()).map((t) => ({ label: t.label.trim(), tone: tone(t.tone) }));
     out.sections = (out.sections || []).map((s) => ({ title: (s.title || "").trim(), paragraphs: (s.paragraphs || []).map((p) => p.trim()).filter(Boolean) })).filter((s) => s.title || s.paragraphs.length);
-    out.gallery = (out.gallery || []).filter((g) => safeUrl(g.image?.url)).map((g) => ({ image: g.image, alt: (g.alt || "").trim() || "Tela do projeto", caption: (g.caption || "").trim() || null, description: (g.description || "").trim() || null }));
+    out.gallery = (out.gallery || []).filter((g) => safeUrl(g.image?.url)).map((g) => ({ image: g.image, alt: (g.alt || "").trim() || "Tela do projeto", caption: (g.caption || "").trim() || null, description: (g.description || "").trim() || null, ...(Array.isArray(g.mobile) && g.mobile.length ? { mobile: g.mobile.filter((m) => safeUrl(m.image?.url)) } : {}) }));
     out.result = (out.result || "").trim() || null;
     out.legacyPath = (out.legacyPath || "").trim() || null;
     out.updatedAt = new Date().toISOString();
