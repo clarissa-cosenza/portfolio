@@ -111,4 +111,49 @@ window.CASES = [
       tela("5cfa44c64161b3956972eee34232c63fcd61b1fe.webp"),
     ],
   },
+  {
+    id: "globoplay", slug: "globoplay", title: "Assinaturas e combos do Globoplay", year: "2026", dateLabel: "Outubro — 2026",
+    summary: "Projeto conceitual que repensa como o Globoplay apresenta, recomenda e gerencia planos e combos, para que cada pessoa encontre a assinatura certa a partir do que gosta de assistir.",
+    subtitle: "Redesenho da jornada de escolha e gerenciamento de assinaturas em um streaming com oferta híbrida: gratuita, paga e com add-ons de parceiros.",
+    cover: { url: "assets/ref/globoplay-cover.webp", width: 1440, height: 1189, alt: "Capa do case Assinaturas e combos do Globoplay: vitrine de planos por perfil de consumo" },
+    cardImage: { url: "assets/ref/globoplay-card.webp", width: 1800, height: 1800, alt: "" },
+    tags: [{ label: "Web", tone: "blue" }, { label: "UX Research", tone: "violet" }, { label: "Assinatura", tone: "green" }, { label: "Monetização", tone: "amber" }],
+    sections: [
+      { title: "Contexto", paragraphs: [
+        "Este projeto foi desenvolvido no Módulo 4 do curso Muda, com o desafio de olhar para a experiência de assinatura do Globoplay. É um projeto conceitual, sem vínculo com a Globo.",
+        "O streaming de vídeo já faz parte da rotina de sete em cada dez brasileiros das classes A, B e C. Nesse cenário, o Globoplay é o líder nacional, com mais de 30 milhões de usuários, e se diferencia por uma oferta muito diversa: conteúdos originais, novelas e produções da Globo, filmes licenciados, canais ao vivo e parcerias com serviços como Telecine, Premiere e Combate.",
+        "Na pesquisa de mercado, três tendências apareceram com força: a expansão dos modelos gratuitos com anúncios e híbridos, os pacotes combinados como resposta à fadiga de assinaturas e o ao vivo como estratégia de retenção — frente em que o Globoplay já é forte, com 67% das horas consumidas vindas de conteúdo linear e ao vivo."] },
+      { title: "Problema", paragraphs: [
+        "A riqueza de ofertas que fortalece o produto também cria uma grande complexidade de alternativas na combinação de planos e combos, somada a uma camada gratuita que é fundamental para o engajamento.",
+        "Na prática, usuários chegam a contratar vários planos em sequência por não entender que o canal desejado exige um add-on separado, pagando duas ou três vezes. Muitos carregam o modelo mental de que uma assinatura dá acesso a tudo, herdado de outras plataformas, e percebem qualquer conteúdo bloqueado depois de pagar como falha ou falta de transparência."] },
+      { title: "Pesquisa", paragraphs: [
+        "O processo começou com desk research sobre o mercado de streaming no Brasil, as tendências do setor e o posicionamento do Globoplay. Em seguida, organizei o que sabíamos em uma Matriz CSD, separando certezas, suposições — como a de que a escolha de plano é impulsiva e orientada por evento — e dúvidas sobre os gatilhos de assinatura e de troca de plano.",
+        "A partir de entrevistas, defini três personas, cada uma com um Job To Be Done: Juçara, cinéfila e assinante Premium que se frustra ao descobrir que parte do catálogo exige pagamento extra; Joaquim, torcedor que usa o app quase só para futebol e não sabia que podia assinar o Premiere avulso; e Celeste, que assiste novelas e episódios de degustação no plano gratuito, mas tem o orçamento limitado."] },
+      { title: "Objetivos e métricas", paragraphs: [
+        "Cada Job To Be Done virou um objetivo de UX com métricas e método de coleta: clareza na escolha de planos e combos, medida pelos cliques que levam a paywalls, pelo tempo até o clique em assinar e pelos chamados sobre o que está incluso no plano; gerenciamento da assinatura, medido pelo aproveitamento do conteúdo disponível e pela conclusão de upgrades e downgrades; e oferta contextual e justa, medida pela migração do plano gratuito para um pago e pelo clique em notificações de promoção."] },
+      { title: "Solução", paragraphs: [
+        "A proposta reorganiza a experiência em torno do que a pessoa quer assistir, e não das marcas donas de cada produto.",
+        "Vitrine por perfil de consumo: em vez de uma tabela de siglas, a vitrine pergunta \"o que você gostaria de assistir?\" e apresenta perfis como noveleiros, futebol, cinéfilos, luta e criançada, cada um com o plano ou combo indicado e o preço inicial.",
+        "Área \"Minha assinatura\": mostra o plano ativo, o que está incluído e um painel de aproveitamento por categoria. A partir do uso, a interface sugere trocas vantajosas, como migrar para o plano anual, e destaca conteúdos incluídos que nunca foram explorados. Para quem está no plano gratuito, a mesma área recomenda um plano justificado pelo histórico de consumo.",
+        "Ofertas no momento certo: banners e alertas aparecem ancorados em eventos e comportamentos, como a Copa do Mundo para quem acompanha futebol ou a opção de assinar ou pagar por episódio ao fim da degustação de uma novela."] },
+      { title: "Aprendizados", paragraphs: [
+        "Como projeto conceitual, o resultado é uma proposta construída a partir das personas e um plano de medição pronto para testar cada hipótese com dados de produto.",
+        "O principal aprendizado foi perceber que, em produtos com oferta complexa, a clareza não vem de simplificar o catálogo, mas de traduzir a oferta para a linguagem do usuário — conteúdo, hábito e momento — e deixar que o sistema faça a ponte até o plano certo."] },
+    ],
+    result: null,
+    gallery: [
+      g("globoplay-mercado.webp", 1661, 1080, "Mercado de streaming no Brasil", "Mercado de streaming no Brasil — consumo estimado por plataforma em 2025"),
+      g("globoplay-tendencias.webp", 1720, 876, "Tendências do mercado de streaming", "Tendências do mercado de streaming"),
+      g("globoplay-posicionamento.webp", 1667, 946, "Página de planos atual do Globoplay", "Como o Globoplay se posiciona — página de planos atual"),
+      g("globoplay-csd.webp", 1720, 863, "Matriz CSD", "Matriz CSD"),
+      g("globoplay-persona1.webp", 1600, 905, "Persona Juçara", "Persona Juçara — cinéfila, assinante Premium"),
+      g("globoplay-persona2.webp", 1600, 915, "Persona Joaquim", "Persona Joaquim — torcedor, assinante Claro Box"),
+      g("globoplay-persona3.webp", 1600, 886, "Persona Celeste", "Persona Celeste — usuária do plano gratuito"),
+      g("globoplay-plano.webp", 1679, 938, "Objetivos, métricas e plano de ação", "Objetivos, métricas e plano de ação"),
+      g("globoplay-cover.webp", 1440, 1189, "Vitrine por perfil de consumo", "Vitrine por perfil de consumo"),
+      g("globoplay-assinatura.webp", 1440, 1080, "Minha assinatura — aproveitamento do plano", "Minha assinatura — aproveitamento do plano"),
+      g("globoplay-gratuito.webp", 1440, 1080, "Minha assinatura — sugestão de upgrade no plano gratuito", "Minha assinatura — sugestão de upgrade para quem está no plano gratuito"),
+      g("globoplay-ofertas.webp", 1442, 2471, "Ofertas contextuais", "Ofertas contextuais e personalizadas"),
+    ],
+  },
 ];
