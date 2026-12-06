@@ -141,15 +141,255 @@ window.CASES = [
         "O principal aprendizado foi perceber que, em produtos com oferta complexa, a clareza não vem de simplificar o catálogo, mas de traduzir a oferta para a linguagem do usuário — conteúdo, hábito e momento — e deixar que o sistema faça a ponte até o plano certo."] },
     ],
     result: null,
+    research: [
+      {
+        "type": "chart",
+        "eyebrow": "Desk research → O mercado de streaming no Brasil",
+        "title": "Sete em cada 10 brasileiros das classes A, B e C consomem algum streaming de vídeo.",
+        "source": "Nexus, 2025",
+        "chartTitle": "Estimativa de consumo de plataformas de streaming no Brasil em 2025",
+        "chartSource": "JustWatch, Kantar, IBOPE e consultorias de mercado",
+        "bars": [
+          {
+            "label": "Netflix",
+            "value": 35
+          },
+          {
+            "label": "Prime",
+            "value": 25
+          },
+          {
+            "label": "Disney+",
+            "value": 18
+          },
+          {
+            "label": "Max",
+            "value": 12
+          },
+          {
+            "label": "Globoplay",
+            "value": 10
+          },
+          {
+            "label": "Outros",
+            "value": 5
+          }
+        ]
+      },
+      {
+        "type": "cards",
+        "eyebrow": "Desk research → Tendências no mercado de streaming",
+        "intro": "A tese central de especialistas voltados ao mercado de streaming é convergente:",
+        "introStrong": "sensibilidade a preço, fadiga de assinaturas e dificuldade de reter usuários forçam o setor a simplificar a experiência de escolha.",
+        "cards": [
+          {
+            "tone": "blue",
+            "title": "AVOD e modelos híbridos ganham força",
+            "text": "Plataformas gratuitas com anúncios (FAST, como Pluto TV, Samsung TV Plus, Tubi) entram no top 10 do Brasil em 2025. Netflix e Disney apostam em planos com anúncios para alcançar usuários sensíveis a preço. Mix AVOD + SVOD ajuda a reter usuários que não querem pagar mais.",
+            "source": "FinancialContent 2026; Paraíba Online"
+          },
+          {
+            "tone": "amber",
+            "title": "Bundling como antídoto à fadiga de assinaturas",
+            "text": "O modelo \"pague por tudo separado\" perde tração. Disney lançou pacote unificando Disney+, Hulu e ESPN. Amazon usa Prime para agregar streaming + e-commerce + entrega + jogos. Mercado Livre no Brasil já oferece combo Netflix + Disney+ + Max + Apple TV em uma assinatura única.",
+            "source": "Seu Dinheiro, 2025"
+          },
+          {
+            "tone": "pink",
+            "title": "Ao vivo como estratégia de retenção e diferenciação",
+            "text": "Netflix construiu infraestrutura própria de live streaming após transmitir NFL e a luta Paul-Tyson (65M streams simultâneos). Amazon compete pelos direitos da NFL e NBA. Ao vivo vira campo de batalha — e o Globoplay já atua nessa frente, com 67% das horas consumidas sendo de conteúdo linear e ao vivo.",
+            "source": "FinancialContent 2026; Paraíba Online"
+          }
+        ]
+      },
+      {
+        "type": "image",
+        "eyebrow": "Desk research → Como o Globoplay se posiciona",
+        "intro": "O Globoplay, serviço líder de audiência em streaming no Brasil, é uma plataforma com muita diversidade de conteúdo e oferta — uma vantagem competitiva importante em um mercado fragmentado e cada vez mais disputado. Além dos conteúdos em VOD licenciados, Globo ou originais Globoplay, há uma oferta relevante e exclusiva de canais ao vivo e parcerias com outros serviços de streaming.",
+        "image": {
+          "url": "assets/ref/globoplay-planos-atual.webp",
+          "width": 2320,
+          "height": 1026,
+          "alt": "Página de planos atual do Globoplay, com os planos Padrão com anúncios, Premium e Gratuito"
+        },
+        "caption": "Página de planos atual do Globoplay"
+      },
+      {
+        "type": "cards",
+        "eyebrow": "Matriz CSD",
+        "title": "O que já sabíamos, o que supúnhamos e o que precisávamos descobrir",
+        "cards": [
+          {
+            "tone": "green",
+            "title": "Certezas",
+            "items": [
+              "Globoplay lidera o streaming nacional com 30M+ usuários.",
+              "O modelo híbrido (gratuito com anúncios + planos pagos) é um ativo, mas cria uma camada extra de complexidade na comunicação de ofertas.",
+              "Usuários chegam a contratar múltiplos planos em sequência por não entender que o canal desejado exige um add-on separado — gerando custo duplo ou triplo."
+            ]
+          },
+          {
+            "tone": "amber",
+            "title": "Suposições",
+            "items": [
+              "Usuários escolhem planos por conteúdo específico (jogo, série, BBB) e não por lógica comparativa entre planos — a compra é impulsiva e orientada por evento.",
+              "Usuários carregam um modelo mental de \"uma assinatura = acesso completo\", herdado do Netflix — qualquer conteúdo bloqueado após pagar é percebido como falha ou traição.",
+              "A maioria dos usuários não revisita a área de gerenciamento de assinatura proativamente — só retornam quando encontram um paywall inesperado ou querem cancelar."
+            ]
+          },
+          {
+            "tone": "blue",
+            "title": "Dúvidas",
+            "items": [
+              "Qual é o principal gatilho para a primeira assinatura — conteúdo específico, indicação, promoção ou momento de vida? E qual o papel da camada gratuita nesse processo?",
+              "O que leva um usuário a mudar de plano? Quanto tempo demora entre o momento de descoberta da necessidade e a ação de upgrade? O que impede a migração imediata?",
+              "O valor percebido varia muito por perfil (fã de futebol vs. noveleiro vs. cinéfilo)? Cada perfil tem uma lógica diferente de \"plano ideal\" e disposição a pagar?"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "personas",
+        "eyebrow": "Personas",
+        "title": "Três jeitos de consumir o Globoplay",
+        "personas": [
+          {
+            "name": "Juçara Rebouças, 52 anos",
+            "nickname": "Militante pela volta da locadora",
+            "plan": "Globoplay Premium",
+            "photo": {
+              "url": "assets/ref/globoplay-avatar-1.webp",
+              "width": 400,
+              "height": 400
+            },
+            "bio": "Juçara é professora de Português aposentada, amante da sétima arte e indica filmes nacionais no Globoplay para seus alunos estudarem a escuta. Assinante impulsiva, assiste a filmes em seu tempo livre e fica frustrada quando percebe que mesmo assinando o plano Premium, não tem acesso a todo o conteúdo disponível no catálogo.",
+            "quote": "“Notei que algumas coisas só aparecem no premium, como conteúdos do GNT, aí saí do plano básico e fui pagar o Premium. Depois disso, aconteceu de eu ver um filme disponível no Globoplay, mas na verdade era do Telecine — aí teria que pagar extra. Acho isso meio absurdo. Parece falta de transparência.”",
+            "quoteSource": "Juçara em entrevista",
+            "forces": [
+              "Costuma receber e dar recomendações de filme que estão em plataformas de streaming com frequência.",
+              "Desejo imediato e intenso por um filme específico.",
+              "Curadoria de cinema de arte como identidade."
+            ],
+            "problems": [
+              "Não sabe qual é o melhor plano para ela, por ser alguém que quer assistir conteúdo por impulso.",
+              "Descobre muros de paywall só na hora de assistir.",
+              "Sente que foi \"passada para trás\" pelas plataformas."
+            ],
+            "jtbd": "Quando estiver escolhendo entre diferentes planos, eu quero entender rapidamente o que cada opção inclui, quais são as diferenças entre elas e quanto custa, para que eu possa tomar uma decisão com segurança em menos de 30 segundos."
+          },
+          {
+            "name": "Joaquim Souza, 39 anos",
+            "nickname": "Botafoguense incansável",
+            "plan": "Claro Box",
+            "photo": {
+              "url": "assets/ref/globoplay-avatar-2.webp",
+              "width": 400,
+              "height": 400
+            },
+            "bio": "Joaquim é advogado e usa o aplicativo do Globoplay quase exclusivamente para assistir campeonatos de futebol: principalmente os jogos do Botafogo, seu time do coração. Assina a Claro Box e, por isso, tem direito a todo o catálogo, mesmo não usufruindo de tudo.",
+            "quote": "“Eu nem sabia que existia essa opção [assinar só o Premiere]. Mas, no meu caso, com a Claro Box, talvez não fizesse diferença. Eu também gosto de ter SportTV, então só Premiere não resolveria. Como o pacote completo não muda muito o preço na minha fatura, acaba valendo.”",
+            "quoteSource": "Joaquim em entrevista",
+            "forces": [
+              "Assiste muito Premiere e SportTV — essencial para os campeonatos de futebol cotidianos, Copa e Olimpíadas."
+            ],
+            "problems": [
+              "Não explora muito o catálogo, mesmo tendo acesso a ele inteiro — usa só o que já sabe que está lá.",
+              "Não sabia que podia assinar o Premiere avulso (desconhecimento da oferta)."
+            ],
+            "jtbd": "Quando eu estiver gerenciando minha assinatura, eu quero entender facilmente qual é meu plano atual, quais mudanças posso fazer (adicionar, trocar ou cancelar) e qual será o impacto financeiro de cada opção, para que eu possa ajustar meu plano com confiança e simplicidade, da mesma forma que foi contratá-lo."
+          },
+          {
+            "name": "Celeste Menezes, 65 anos",
+            "nickname": "Controle em uma mão, o almoço na outra",
+            "plan": "Globoplay Gratuito",
+            "photo": {
+              "url": "assets/ref/globoplay-avatar-3.webp",
+              "width": 400,
+              "height": 400
+            },
+            "bio": "Celeste é dona de casa e mãe de três filhos adultos. Quando está na hora do almoço, adora assistir TV. Liga sempre no Globoplay para assistir uma novela gratuita ou um episódio de uma série no modo degustação. Não paga o streaming por não ter dinheiro na conta sobrando para esse tipo de gasto.",
+            "quote": "“Às vezes começo a assistir uma série que aparece lá, vejo um episódio, fico curiosa... aí quando vou ver o segundo, aparece aquela tela pedindo para assinar. Fico triste, mas não vou pagar — não posso ficar gastando com isso. Aí fico sem assistir.”",
+            "quoteSource": "Celeste em entrevista",
+            "forces": [
+              "Novelas da faixa de almoço são o hábito diário mais forte.",
+              "Consome episódios avulsos do catálogo gratuito com prazer e regularidade.",
+              "BBB ao vivo é um evento que não abre mão — assiste toda edição."
+            ],
+            "problems": [
+              "Gosta de assistir os conteúdos do Globoplay, mas tem uma limitação financeira que a impede de usufruir de forma mais íntegra daquilo que gostaria de consumir.",
+              "Não acompanha suficientemente as promoções dos planos e pacotes para poder analisar se poderia pagar."
+            ],
+            "jtbd": "Quando eu estiver navegando e consumindo conteúdo, eu quero receber ofertas e promoções relevantes, no momento certo e alinhadas ao meu comportamento e contexto, para que eu perceba valor justo no que está sendo oferecido e me sinta motivada a assinar."
+          }
+        ]
+      },
+      {
+        "type": "table",
+        "eyebrow": "Planos de ação",
+        "title": "Objetivos, métricas e plano de ação",
+        "columns": [
+          "Objetivo (UX)",
+          "Métrica",
+          "Método de coleta de dados",
+          "Plano de ação"
+        ],
+        "rows": [
+          {
+            "title": "Clareza na escolha de planos e combos",
+            "text": "O usuário precisa entender em menos de 30 segundos o que cada plano inclui, qual o diferencial entre eles e quanto vai pagar.",
+            "cells": [
+              [
+                "Quantidade de cliques em conteúdos que não tem acesso e a fazem cair em paywalls.",
+                "Tempo médio entre entrada na página de planos e clique em \"assinar\".",
+                "% de saída sem conversão.",
+                "% de chamados relativos à dúvida \"o que está incluso no meu plano\"."
+              ],
+              [
+                "Analytics de produto — eventos de cliques que levam a muros de paywall e entrada na página de planos até clique em CTA de assinatura.",
+                "Quantidade de chamados relativos a dúvidas em relação aos planos."
+              ],
+              [
+                "Fluxo de \"onboarding\" ou de refinamento de plano: \"Qual o melhor plano para você?\".",
+                "Vitrine de assinaturas com vocabulário mais próximo do conteúdo que o usuário quer consumir do que das marcas donas dos produtos."
+              ]
+            ]
+          },
+          {
+            "title": "Gerenciamento da assinatura",
+            "text": "O usuário precisa entender facilmente sua assinatura atual e quais opções de mudança estão disponíveis para ele, com impacto financeiro transparente. Adicionar, trocar ou cancelar um plano deve ser tão simples quanto contratar.",
+            "cells": [
+              [
+                "% de consumo do conteúdo que um usuário tem acesso.",
+                "% de usuários que concluem um upgrade ou downgrade (com e sem suporte)."
+              ],
+              [
+                "Funil analytics: início do fluxo de alteração de plano sem conclusão."
+              ],
+              [
+                "Área \"Minha assinatura\" robusta, com uma visualização do consumo dentro da aplicação que ajuda a gerenciar a assinatura. Features: \"Card de upgrade por tentativa de acesso\", \"Card de downgrade por baixo uso\", \"Consumo por categoria\" e \"Recomendação de assinatura por histórico de navegação\"."
+              ]
+            ]
+          },
+          {
+            "title": "Oferta contextual e justa",
+            "text": "Ofertas e promoções devem aparecer ao longo da jornada do usuário em momentos estratégicos e, de preferência, de forma personalizada pelo comportamento dele — conteúdos que o fizeram parar no paywall, frequência de uso, épocas como BBB — e percebidas como justas para seu bolso.",
+            "cells": [
+              [
+                "% de usuários que saíram do plano gratuito para um pago.",
+                "% de usuários que clicam na notificação/alerta sobre promoção vs. total que o receberam."
+              ],
+              [
+                "Rastreio de eventos na plataforma."
+              ],
+              [
+                "Ofertas ancoradas no histórico do usuário."
+              ]
+            ]
+          }
+        ]
+      }
+    ],
     gallery: [
-      g("globoplay-mercado-2x.webp", 3322, 2160, "Mercado de streaming no Brasil", "Mercado de streaming no Brasil — consumo estimado por plataforma em 2025"),
-      g("globoplay-tendencias-2x.webp", 3440, 1752, "Tendências do mercado de streaming", "Tendências do mercado de streaming"),
-      g("globoplay-posicionamento-2x.webp", 3334, 1892, "Página de planos atual do Globoplay", "Como o Globoplay se posiciona — página de planos atual"),
-      g("globoplay-csd-2x.webp", 3440, 1726, "Matriz CSD", "Matriz CSD"),
-      g("globoplay-persona1-2x.webp", 3200, 1810, "Persona Juçara", "Persona Juçara — cinéfila, assinante Premium"),
-      g("globoplay-persona2-2x.webp", 3200, 1830, "Persona Joaquim", "Persona Joaquim — torcedor, assinante Claro Box"),
-      g("globoplay-persona3-2x.webp", 3200, 1772, "Persona Celeste", "Persona Celeste — usuária do plano gratuito"),
-      g("globoplay-plano-2x.webp", 3358, 1876, "Objetivos, métricas e plano de ação", "Objetivos, métricas e plano de ação"),
       g("globoplay-vitrine-2x.webp", 2880, 2378, "Vitrine por perfil de consumo", "Vitrine por perfil de consumo"),
       g("globoplay-assinatura-2x.webp", 2880, 2160, "Minha assinatura — aproveitamento do plano", "Minha assinatura — aproveitamento do plano"),
       g("globoplay-gratuito-2x.webp", 2880, 2160, "Minha assinatura — sugestão de upgrade no plano gratuito", "Minha assinatura — sugestão de upgrade para quem está no plano gratuito"),

@@ -161,6 +161,34 @@
       </a>`).join("")}</nav>`;
   };
 
+
+  // ---------- research blocks (slides rebuilt as real text) ----------
+  const list = (items = []) => `<ul>${items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
+  const researchBlock = (b) => {
+    const head = `${b.eyebrow ? `<p class="eyebrow">${esc(b.eyebrow)}</p>` : ""}${b.title ? `<h2>${esc(b.title)}</h2>` : ""}${b.intro ? `<p class="research-intro">${esc(b.intro)}${b.introStrong ? ` <strong>${esc(b.introStrong)}</strong>` : ""}</p>` : ""}${b.source ? `<p class="research-source">Fonte: ${esc(b.source)}</p>` : ""}`;
+    let body = "";
+    if (b.type === "chart") {
+      const max = Math.max(...b.bars.map((x) => x.value));
+      body = `<figure class="research-chart">${b.chartTitle ? `<figcaption><strong>${esc(b.chartTitle)}</strong>${b.chartSource ? `<span>Fontes: ${esc(b.chartSource)}</span>` : ""}</figcaption>` : ""}<ul>${b.bars.map((x, i) => `<li><span class="research-bar-label">${esc(x.label)}</span><span class="research-bar-track"><span class="research-bar" style="width:${(x.value / max) * 100}%;--i:${i}"></span></span><span class="research-bar-value">~${x.value}%</span></li>`).join("")}</ul></figure>`;
+    } else if (b.type === "cards") {
+      body = `<div class="research-cards">${b.cards.map((c) => `<article class="research-card" data-tone="${tone(c.tone)}"><h3>${esc(c.title)}</h3>${c.text ? `<p>${esc(c.text)}</p>` : ""}${c.items ? list(c.items) : ""}${c.source ? `<p class="research-source">Fonte: ${esc(c.source)}</p>` : ""}</article>`).join("")}</div>`;
+    } else if (b.type === "image") {
+      body = `<figure class="research-image">${zoomable(b.image || {})}${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ""}</figure>`;
+    } else if (b.type === "personas") {
+      body = `<div class="research-personas">${b.personas.map((p) => `<article class="research-persona">
+        <header>${safeUrl(p.photo?.url) ? `<img src="${safeUrl(p.photo.url)}" alt="" width="200" height="200" loading="lazy">` : ""}<div><h3>${esc(p.name)}</h3><p>${esc(p.nickname)}</p></div>${p.plan ? `<span class="research-pill">${esc(p.plan)}</span>` : ""}</header>
+        <div class="research-persona-story"><p>${esc(p.bio)}</p>${p.quote ? `<blockquote><p>${esc(p.quote)}</p><cite>${esc(p.quoteSource || "")}</cite></blockquote>` : ""}</div>
+        <div class="research-cards research-cards--persona">
+          <section class="research-card" data-tone="green"><h4>Forças de atração</h4>${list(p.forces)}</section>
+          <section class="research-card" data-tone="pink"><h4>Problemas que afastam</h4>${list(p.problems)}</section>
+          <section class="research-card" data-tone="blue"><h4>Job To Be Done</h4><p>${esc(p.jtbd)}</p></section>
+        </div></article>`).join("")}</div>`;
+    } else if (b.type === "table") {
+      body = `<div class="research-table" role="table"><div class="research-table-row research-table-head" role="row">${b.columns.map((c) => `<span role="columnheader">${esc(c)}</span>`).join("")}</div>${b.rows.map((r) => `<div class="research-table-row" role="row"><div role="cell" data-label="${esc(b.columns[0])}"><strong>${esc(r.title)}</strong><p>${esc(r.text)}</p></div>${r.cells.map((cell, i) => `<div role="cell" data-label="${esc(b.columns[i + 1])}">${list(cell)}</div>`).join("")}</div>`).join("")}</div>`;
+    }
+    return `<section class="research-block research-block--${esc(b.type)}">${head}${body}</section>`;
+  };
+
   const casePage = (c) => {
     const personasLayout = c.layout === "personas";
     const gallery = c.gallery || [];
@@ -187,6 +215,7 @@
         </section>
         <section class="case-copy page-shell">${(c.sections || []).map((s) => `<article class="case-text"><h2>${esc(s.title)}</h2><div>${(s.paragraphs || []).map((p) => `<p>${esc(p)}</p>`).join("")}</div></article>`).join("")}</section>
         ${c.result ? `<p class="case-result page-shell">${esc(c.result)}</p>` : ""}
+        ${(c.research || []).length ? `<div class="case-research page-shell">${c.research.map(researchBlock).join("")}</div>` : ""}
         <section class="case-image-stream page-shell ${personasLayout ? "case-image-stream--bevents" : ""}">${stream}</section>
         ${caseNav(c)}
         ${contact({ compact: true, small: personasLayout })}
