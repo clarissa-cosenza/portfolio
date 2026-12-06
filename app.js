@@ -38,10 +38,16 @@
   const icon = (name) => `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${name.startsWith("zoom") ? '<circle cx="11" cy="11" r="7"/>' : ""}${icons[name].map((d) => `<path d="${d}"/>`).join("")}</svg>`;
 
   let zoomables = [];
+  // Optional framing for a thumbnail: zoom in and shift where the image sits in its frame (the lightbox shows it whole)
+  const cropStyle = (c) => {
+    if (!c || typeof c !== "object") return "";
+    const n = (v, d, lo, hi) => (Number.isFinite(+v) ? Math.min(hi, Math.max(lo, +v)) : d);
+    return ` style="object-position:${n(c.x, 50, 0, 100)}% ${n(c.y, 0, 0, 100)}%;scale:${n(c.zoom, 1, 1, 4)};transform-origin:${n(c.ox, 50, 0, 100)}% ${n(c.oy, 0, 0, 100)}%"`;
+  };
   const zoomable = (img, eager = false) => {
     const url = safeUrl(img?.url); if (!url) return "";
     const i = zoomables.push({ ...img, url }) - 1;
-    return `<button class="zoomable-image" type="button" data-zoom="${i}" aria-label="Ampliar: ${esc(img.alt)}"><img src="${url}" alt="${esc(img.alt)}" width="${+img.width || 1600}" height="${+img.height || 1000}" ${eager ? "" : 'loading="lazy"'} decoding="async"></button>`;
+    return `<button class="zoomable-image" type="button" data-zoom="${i}" aria-label="Ampliar: ${esc(img.alt)}"><img src="${url}" alt="${esc(img.alt)}" width="${+img.width || 1600}" height="${+img.height || 1000}"${cropStyle(img.crop)} ${eager ? "" : 'loading="lazy"'} decoding="async"></button>`;
   };
 
   const header = () => `
@@ -231,6 +237,20 @@
         <div class="bevents-gallery-heading"><p class="eyebrow">${esc(c.galleryEyebrow || "A experiência")}</p><h2>${esc(c.galleryTitle || "Do primeiro contato à conversa contínua")}</h2></div>
         <div class="bevents-feature-grid">${features.map((it) => `<figure><div>${zoomable({ ...it.image, alt: it.alt })}</div><figcaption>${it.caption ? `<h3>${esc(it.caption)}</h3>` : ""}${it.description ? `<p>${esc(it.description)}</p>` : ""}</figcaption></figure>`).join("")}</div>
       </div>` : ""}` : gallery.map((it) => `<figure>${zoomable({ ...it.image, alt: it.alt })}${it.caption ? `<figcaption>${esc(it.caption)}</figcaption>` : ""}</figure>`).join("");
+    // Closing call to action (e.g. download the app), with its art beside the text
+    const cta = (() => {
+      const k = c.cta; if (!k || !k.title) return "";
+      const href = /^https:\/\/[^\s"'<>]+$/.test(k.buttonUrl || "") ? k.buttonUrl : "";
+      return `<section class="case-cta page-shell">
+        <div class="case-cta-copy">
+          <h2>${esc(k.title)}</h2>
+          ${k.text ? `<p>${esc(k.text)}</p>` : ""}
+          ${k.credit ? `<p class="case-cta-credit">${esc(k.credit)}</p>` : ""}
+          ${href ? `<a class="button button--dark" href="${esc(href)}" target="_blank" rel="noreferrer">${esc(k.buttonLabel || "Saiba mais")}</a>` : ""}
+        </div>
+        ${safeUrl(k.image?.url) ? `<div class="case-cta-art">${zoomable({ ...k.image, alt: k.image.alt || k.title })}</div>` : ""}
+      </section>`;
+    })();
     const draftBar = c.status !== "published" ? `<div class="draft-bar page-shell">Rascunho: só quem edita o portfólio vê este case. <a href="#admin">Voltar ao painel</a></div>` : "";
     return `
       ${header()}
@@ -261,6 +281,7 @@
         ${c.result ? `<p class="case-result page-shell">${esc(c.result)}</p>` : ""}
         ${(c.research || []).length ? `<div class="case-research page-shell">${c.research.map(researchBlock).join("")}</div>` : ""}
         <section class="case-image-stream page-shell ${personasLayout ? "case-image-stream--bevents" : ""}">${stream}</section>
+        ${cta}
         ${caseNav(c)}
         ${contact({ compact: true, small: personasLayout })}
       </main>`;
