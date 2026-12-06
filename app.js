@@ -183,6 +183,25 @@
           <section class="research-card" data-tone="pink"><h4>Problemas que afastam</h4>${list(p.problems)}</section>
           <section class="research-card" data-tone="blue"><h4>Job To Be Done</h4><p>${esc(p.jtbd)}</p></section>
         </div></article>`).join("")}</div>`;
+    } else if (b.type === "flow") {
+      const icons = {
+        laptop: '<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/><circle cx="12" cy="10.5" r="3"/><path d="M9 10.5h6M12 7.5c1 1 1 5 0 6M12 7.5c-1 1-1 5 0 6"/>',
+        form: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5"/><path d="M14 3l4 4v5"/><path d="M8 9h6M8 13h6M8 17h3"/><circle cx="17.5" cy="17.5" r="3.5"/><path d="M17.5 15.8v3.4M15.8 17.5h3.4"/>',
+        database: '<ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13"/><path d="M5 11.5c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/>',
+        monitor: '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8"/>',
+        check: '<path d="M6 12.5l4 4 8-9"/>', x: '<path d="M7 7l10 10M17 7L7 17"/>',
+      };
+      const svg = (n) => icons[n] ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[n]}</svg>` : "";
+      const node = (n) => {
+        if (n.kind === "step") return `<div class="flow-step">${n.icon ? `<span class="flow-icon">${svg(n.icon)}</span>` : ""}<strong>${esc(n.title)}</strong>${n.text ? `<span>${esc(n.text)}</span>` : ""}</div>`;
+        if (n.kind === "box") return `<div class="flow-box"><strong>${esc(n.title)}</strong>${n.text ? `<span>${esc(n.text)}</span>` : ""}</div>`;
+        if (n.kind === "pill") return `<div class="flow-pill flow-pill--${esc(n.tone || "dark")}">${esc(n.label)}</div>`;
+        if (n.kind === "result") return `<div class="flow-result"><strong>${esc(n.value)}</strong><span>${esc(n.label)}</span></div>`;
+        if (n.kind === "outcomes") return `<div class="flow-outcomes">${n.items.map((o) => `<div class="flow-outcome flow-outcome--${esc(o.tone)}"><span class="flow-outcome-icon">${svg(o.icon)}</span><span>${esc(o.label)}</span></div>`).join("")}</div>`;
+        if (n.kind === "decision") return `<div class="flow-decision"><div class="flow-diamond"><span>${esc(n.label)}</span></div><div class="flow-lanes">${n.branches.map((br) => `<div class="flow-lane flow-lane--${esc(br.tone)}"><span class="flow-lane-label">${esc(br.label)}</span><div class="flow-lane-steps">${br.steps.map(node).join('<span class="flow-arrow" aria-hidden="true"></span>')}</div></div>`).join("")}</div></div>`;
+        return "";
+      };
+      body = `<div class="flow flow--${esc(b.variant || "linear")}" role="img" aria-label="${esc(b.summary || b.title || "Fluxograma")}">${b.nodes.map(node).join('<span class="flow-arrow" aria-hidden="true"></span>')}</div>`;
     } else if (b.type === "table") {
       body = `<div class="research-table" role="table"><div class="research-table-row research-table-head" role="row">${b.columns.map((c) => `<span role="columnheader">${esc(c)}</span>`).join("")}</div>${b.rows.map((r) => `<div class="research-table-row" role="row"><div role="cell" data-label="${esc(b.columns[0])}"><strong>${esc(r.title)}</strong><p>${esc(r.text)}</p></div>${r.cells.map((cell, i) => `<div role="cell" data-label="${esc(b.columns[i + 1])}">${list(cell)}</div>`).join("")}</div>`).join("")}</div>`;
     }

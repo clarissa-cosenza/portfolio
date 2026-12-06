@@ -69,9 +69,9 @@ window.CASES = [
         "O projeto reforçou a importância de simplificar decisões ao longo da jornada, antecipando necessidades do usuário e deixando que o próprio sistema assuma parte da complexidade do processo."] },
     ],
     result: null,
+    research: [{"type": "flow", "eyebrow": "Fluxo de identificação", "title": "Um único caminho a partir do e-mail", "variant": "branch", "summary": "Fluxo: ingressos selecionados, informa o e-mail; se já possui BlueID recebe código OTP no e-mail cadastrado e insere o código; se não, preenche o cadastro, recebe o código no e-mail informado e insere o código, criando a conta; em ambos os casos a identidade é validada e segue para o pagamento.", "nodes": [{"kind": "pill", "tone": "dark", "label": "Ingressos selecionados"}, {"kind": "box", "title": "Informa o e-mail"}, {"kind": "decision", "label": "Já possui BlueID?", "branches": [{"label": "Sim", "tone": "blue", "steps": [{"kind": "box", "title": "Recebe código OTP", "text": "no e-mail cadastrado"}, {"kind": "box", "title": "Insere o código", "text": "de 4 dígitos"}]}, {"label": "Não", "tone": "pink", "steps": [{"kind": "box", "title": "Preenche o cadastro", "text": "Confirmação de e-mail, nome, sobrenome, empresa e cargo (opcional)"}, {"kind": "box", "title": "Recebe código OTP", "text": "no e-mail informado"}, {"kind": "box", "title": "Insere o código", "text": "e cria a conta"}]}]}, {"kind": "pill", "tone": "lime", "label": "Identidade validada"}, {"kind": "pill", "tone": "dark", "label": "Pagamento"}]}],
     gallery: [
       tela("18f8f2ce387019da7f7ad68294d39762ed977b2c.webp"),
-      tela("e11cc5b4dd288046567f0afb7095d2560060dc25.webp"),
       tela("167364daf360674dfd1eb041ca1150524373a1eb.webp"),
       tela("28f82e975e4dc133b83952f64c3de506c7de0d32.webp"),
       tela("0facdf81b88fd426e6714e3cff511b13610d991c.webp"),
@@ -98,8 +98,8 @@ window.CASES = [
         "Essa integração centralizou as etapas de inscrição e avaliação em um único ambiente, evitando ferramentas externas e reduzindo a fragmentação operacional."] },
     ],
     result: "Ao final do processo seletivo, cerca de 220 startups foram aprovadas e tiveram a oportunidade de expor suas soluções durante a fswk26.",
+    research: [{"type": "flow", "eyebrow": "Fluxograma do produto", "title": "Da inscrição à seleção, em um só ambiente", "variant": "linear", "summary": "Fluxo: site da fswk, formulário de candidatura, banco de dados interno, avaliação na intranet com aceite ou recusa, resultando em 220 startups aprovadas.", "nodes": [{"kind": "step", "icon": "laptop", "title": "Site da fswk", "text": "Acesso ao formulário de inscrição"}, {"kind": "step", "icon": "form", "title": "Formulário de candidatura", "text": "Preenchimento e envio das informações"}, {"kind": "step", "icon": "database", "title": "Banco de dados interno", "text": "Registro da candidatura"}, {"kind": "step", "icon": "monitor", "title": "Intranet", "text": "Avaliação pela equipe responsável"}, {"kind": "outcomes", "items": [{"label": "Aceite", "tone": "green", "icon": "check"}, {"label": "Recusa", "tone": "pink", "icon": "x"}]}, {"kind": "result", "value": "220", "label": "startups aprovadas"}]}],
     gallery: [
-      tela("80908df2dfeda558baaf6a36961a8742727c48b6.webp", 1774, 887, "Fluxograma do produto"),
       tela("59c448aec9b60f6761fd09ebe41616cd57345a71.webp", 1859, 4096, "Design system criado para o fluxo"),
       tela("a1791f97f94577d9b85ad8be7183e514f726330b.webp"),
       tela("f9d2c65044c89a411dffcb2dedc5b1c71301a1d9.webp"),
