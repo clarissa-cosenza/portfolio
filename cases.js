@@ -58,7 +58,7 @@ window.CASES = [
         "Nessa etapa, são oferecidas duas possibilidades: acessar a conta existente por meio do BlueID ou criar um novo cadastro, informando e-mail, confirmação de e-mail, nome e sobrenome."] },
       { title: "Problema", paragraphs: [
         "Durante a análise desse fluxo, foi identificado um problema recorrente: usuários que já possuem cadastro na plataforma acabam preenchendo novamente o formulário de criação de conta. Como o sistema não permite avançar com um e-mail já registrado, essas pessoas encontram um erro que interrompe o processo de compra.",
-        "Essa situação gera atrito em uma etapa essencial da jornada de aquisição de ingressos, podendo causar frustração, abandono do fluxo e perda de conversões."] },
+        "Essa situação gera atrito em uma etapa essencial da jornada de aquisição de ingressos, podendo causar frustração, abandono do fluxo e perda de conversões."], media: [{"image": {"url": "assets/ref/18f8f2ce387019da7f7ad68294d39762ed977b2c.webp", "width": 3840, "height": 2160, "alt": "Fluxo anterior da etapa de identificação, com erro de conta já existente"}, "alt": "Fluxo anterior da etapa de identificação, com erro de conta já existente", "label": "O problema:", "caption": "no fluxo anterior, a pessoa precisava escolher entre entrar com o BlueID ou criar um cadastro. Quem já tinha conta e preenchia o formulário de novo recebia o erro “Já existe uma conta associada a este e-mail” e não conseguia avançar."}] },
       { title: "Solução", paragraphs: [
         "Para simplificar a etapa de identificação e reduzir os atritos no processo de compra, reformulamos o fluxo a partir de uma única informação: o e-mail do comprador.",
         "Em vez de solicitar que o usuário escolha entre acessar uma conta existente pelo BlueID ou criar um novo cadastro, a plataforma passou a identificar automaticamente se aquele endereço de e-mail já está associado a uma conta.",
@@ -71,10 +71,9 @@ window.CASES = [
     result: null,
     research: [{"type": "flow", "eyebrow": "Fluxo de identificação", "title": "Um único caminho a partir do e-mail", "variant": "branch", "summary": "Fluxo: ingressos selecionados, informa o e-mail; se já possui BlueID recebe código OTP no e-mail cadastrado e insere o código; se não, preenche o cadastro, recebe o código no e-mail informado e insere o código, criando a conta; em ambos os casos a identidade é validada e segue para o pagamento.", "nodes": [{"kind": "pill", "tone": "dark", "label": "Ingressos selecionados"}, {"kind": "box", "title": "Informa o e-mail"}, {"kind": "decision", "label": "Já possui BlueID?", "branches": [{"label": "Sim", "tone": "violet", "steps": [{"kind": "box", "title": "Recebe código OTP", "text": "no e-mail cadastrado"}, {"kind": "box", "title": "Insere o código", "text": "de 4 dígitos"}]}, {"label": "Não", "tone": "teal", "steps": [{"kind": "box", "title": "Preenche o cadastro", "text": "Confirmação de e-mail, nome, sobrenome, empresa e cargo (opcional)"}, {"kind": "box", "title": "Recebe código OTP", "text": "no e-mail informado"}, {"kind": "box", "title": "Insere o código", "text": "e cria a conta"}]}]}, {"kind": "pill", "tone": "lime", "label": "Identidade validada"}, {"kind": "pill", "tone": "dark", "label": "Pagamento"}]}],
     gallery: [
-      tela("18f8f2ce387019da7f7ad68294d39762ed977b2c.webp"),
-      tela("167364daf360674dfd1eb041ca1150524373a1eb.webp"),
-      tela("28f82e975e4dc133b83952f64c3de506c7de0d32.webp"),
-      tela("0facdf81b88fd426e6714e3cff511b13610d991c.webp"),
+      tela("167364daf360674dfd1eb041ca1150524373a1eb.webp", 3840, 2160, "Solução: a identificação começa só pelo e-mail, e o sistema verifica se ele já pertence a uma conta."),
+      tela("0facdf81b88fd426e6714e3cff511b13610d991c.webp", 3840, 2160, "Quem já tem BlueID só precisa inserir o código de 4 dígitos enviado por e-mail."),
+      tela("28f82e975e4dc133b83952f64c3de506c7de0d32.webp", 3840, 2160, "Quem ainda não tem conta vê os campos de cadastro na mesma etapa, e o e-mail é validado por código em seguida."),
     ],
   },
   {

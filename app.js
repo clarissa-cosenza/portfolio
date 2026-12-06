@@ -241,7 +241,23 @@
           <div class="case-hero-cover">${zoomable(c.cover || {}, true)}</div>
           ${tagsHtml(c.tags, true)}
         </section>
-        <section class="case-copy page-shell">${(c.sections || []).map((s) => `<article class="case-text"><h2>${esc(s.title)}</h2><div>${(s.paragraphs || []).map((p) => `<p>${esc(p)}</p>`).join("")}</div></article>`).join("")}</section>
+        ${(() => {
+          // Sections can carry media shown right after their text, so a case can tell its story in order
+          const article = (s) => `<article class="case-text"><h2>${esc(s.title)}</h2><div>${(s.paragraphs || []).map((p) => `<p>${esc(p)}</p>`).join("")}</div></article>`;
+          const media = (m) => m.block ? researchBlock(m.block) : `<figure class="case-inline-figure">${zoomable({ ...m.image, alt: m.alt || m.image?.alt })}${m.caption ? `<figcaption>${m.label ? `<strong>${esc(m.label)}</strong> ` : ""}${esc(m.caption)}</figcaption>` : ""}</figure>`;
+          let html = "", buf = "", first = true;
+          const flush = (cls) => { if (buf) { html += `<section class="case-copy page-shell ${cls}">${buf}</section>`; buf = ""; } };
+          for (const s of c.sections || []) {
+            buf += article(s);
+            if ((s.media || []).length) {
+              flush(first ? "case-copy--before-media" : "case-copy--between-media");
+              html += `<div class="case-inline-media page-shell">${s.media.map(media).join("")}</div>`;
+              first = false;
+            }
+          }
+          flush(first ? "" : "case-copy--after-media");
+          return html;
+        })()}
         ${c.result ? `<p class="case-result page-shell">${esc(c.result)}</p>` : ""}
         ${(c.research || []).length ? `<div class="case-research page-shell">${c.research.map(researchBlock).join("")}</div>` : ""}
         <section class="case-image-stream page-shell ${personasLayout ? "case-image-stream--bevents" : ""}">${stream}</section>
@@ -469,7 +485,7 @@
     delete out.id;
     out.slug = slugify(out.slug || out.title);
     out.tags = (out.tags || []).filter((t) => t.label?.trim()).map((t) => ({ label: t.label.trim(), tone: tone(t.tone) }));
-    out.sections = (out.sections || []).map((s) => ({ title: (s.title || "").trim(), paragraphs: (s.paragraphs || []).map((p) => p.trim()).filter(Boolean) })).filter((s) => s.title || s.paragraphs.length);
+    out.sections = (out.sections || []).map((s) => ({ title: (s.title || "").trim(), paragraphs: (s.paragraphs || []).map((p) => p.trim()).filter(Boolean), ...(Array.isArray(s.media) && s.media.length ? { media: s.media } : {}) })).filter((s) => s.title || s.paragraphs.length);
     out.gallery = (out.gallery || []).filter((g) => safeUrl(g.image?.url)).map((g) => ({ image: g.image, alt: (g.alt || "").trim() || "Tela do projeto", caption: (g.caption || "").trim() || null, description: (g.description || "").trim() || null }));
     out.result = (out.result || "").trim() || null;
     out.legacyPath = (out.legacyPath || "").trim() || null;
