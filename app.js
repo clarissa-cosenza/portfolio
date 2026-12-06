@@ -147,7 +147,7 @@
       <section class="courses page-shell py-80"><h2>Cursos &amp; Licenças</h2><p>Minha formação complementar reúne cursos de UX/UI Design e Product Design, com foco em pesquisa com usuários, experiência digital, design de interfaces e processos de desenvolvimento de produtos.</p><ul><li>Muda Carreira | 2026 — Formação em UX Design</li><li>UX Design Institute x ESPM | 2025 — Professional Certificate in UX Design</li><li>Coderhouse | 2025 — Formação em UX Design</li></ul>
         <div class="credential-gallery">
           <a class="credential-link" href="https://ux-design.muda.la/" target="_blank" rel="noreferrer"><img class="square contain" src="assets/ref/credential-muda-carreira-square.webp" alt="Identidade visual da formação Muda Carreira" width="972" height="972"></a>
-          <img class="square" src="assets/ref/488662b3c6edf5f492289b640d084dcce82cdff7.webp" alt="UX Design Institute em parceria com a ESPM" width="739" height="739">
+          <a class="credential-link" href="https://uxdi.espm.br/" target="_blank" rel="noreferrer"><img class="square" src="assets/ref/488662b3c6edf5f492289b640d084dcce82cdff7.webp" alt="UX Design Institute em parceria com a ESPM" width="739" height="739"></a>
           <a class="credential-link" href="https://app.coderhouse.com/login" target="_blank" rel="noreferrer"><img class="square" src="assets/ref/38e394289587bbc8736494d5deef91d52031ece6.webp" alt="Coderhouse" width="768" height="768"></a>
         </div>
       </section>
