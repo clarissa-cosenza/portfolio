@@ -112,7 +112,7 @@ window.CASES = [
     ],
   },
   {
-    id: "globoplay", slug: "globoplay", title: "Assinaturas e combos do Globoplay", year: "2026", dateLabel: "2026",
+    id: "globoplay", slug: "globoplay", title: "Assinaturas e combos do Globoplay", year: "2026", dateLabel: "Outubro — 2026",
     summary: "Projeto conceitual que repensa como o Globoplay apresenta, recomenda e gerencia planos e combos, para que cada pessoa encontre a assinatura certa a partir do que gosta de assistir.",
     subtitle: "Redesenho da jornada de escolha e gerenciamento de assinaturas em um streaming com oferta híbrida: gratuita, paga e com add-ons de parceiros.",
     cover: { url: "assets/ref/globoplay-cover.webp", width: 1440, height: 1189, alt: "Capa do case Assinaturas e combos do Globoplay: vitrine de planos por perfil de consumo" },
