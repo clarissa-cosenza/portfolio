@@ -528,6 +528,19 @@
   // ---------- lightbox ----------
   const lightbox = document.getElementById("lightbox");
   let zoomed = false;
+  // Lock the page behind the lightbox (position: fixed also stops iOS Safari from scrolling it)
+  let lockedY = 0;
+  const lockScroll = () => {
+    lockedY = scrollY;
+    const b = document.body.style;
+    document.documentElement.style.overflow = "hidden";
+    b.position = "fixed"; b.top = `-${lockedY}px`; b.left = "0"; b.right = "0"; b.width = "100%"; b.overflow = "hidden";
+  };
+  const unlockScroll = () => {
+    const html = document.documentElement.style, b = document.body.style;
+    html.overflow = ""; b.position = ""; b.top = ""; b.left = ""; b.right = ""; b.width = ""; b.overflow = "";
+    const sb = html.scrollBehavior; html.scrollBehavior = "auto"; scrollTo(0, lockedY); html.scrollBehavior = sb;
+  };
   function openLightbox(img) {
     if (!img) return;
     zoomed = false;
@@ -535,10 +548,10 @@
       <button class="lightbox-zoom" type="button" aria-label="Ampliar imagem" title="Ampliar">${icon("zoomIn")}</button>
       <button class="lightbox-close" type="button" aria-label="Fechar imagem ampliada" title="Fechar">${icon("close")}</button>
       <div class="lightbox-stage"><img src="${img.url}" alt="${esc(img.alt)}"></div>`;
-    lightbox.hidden = false; document.body.style.overflow = "hidden";
+    lightbox.hidden = false; lockScroll();
     lightbox.querySelector(".lightbox-close").focus();
   }
-  const closeLightbox = () => { if (lightbox.hidden) return; lightbox.hidden = true; lightbox.innerHTML = ""; document.body.style.overflow = ""; };
+  const closeLightbox = () => { if (lightbox.hidden) return; lightbox.hidden = true; lightbox.innerHTML = ""; unlockScroll(); };
   const toggleZoom = () => {
     zoomed = !zoomed;
     lightbox.querySelector(".lightbox-stage img").classList.toggle("lightbox-image--zoomed", zoomed);
