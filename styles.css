@@ -1620,7 +1620,7 @@
 .flow-lane-label { justify-self: start; padding: 3px 10px; border-radius: 999px; background: var(--lane); color: #fff; font-size: var(--text-label); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
 .flow-lane-steps { display: flex; align-items: center; gap: 12px; }
 
-@media (max-width: 900px) {
+@media (max-width: 1199px) {
   .flow, .flow--branch { flex-direction: column; align-items: stretch; padding: 28px 20px; overflow: visible; }
   .flow-arrow { align-self: center; width: 12px; height: 26px; transform: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 28' fill='none' stroke='%23111' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 1v25M1 21l5 5 5-5'/%3E%3C/svg%3E"); }
   .flow-step { min-width: 0; }
@@ -1632,7 +1632,7 @@
   .flow-diamond { align-self: center; }
   .flow-lane-steps { flex-direction: column; align-items: stretch; }
 }
-@media (min-width: 901px) {
+@media (min-width: 1200px) {
   .flow--branch { gap: 10px; overflow: visible; }
   .flow--branch > .flow-arrow, .flow-lane-steps > .flow-arrow { width: 20px; }
   .flow--branch .flow-pill { max-width: 128px; padding: 12px 16px; font-size: var(--text-small); }
@@ -1665,3 +1665,35 @@
   .bevents-personas p { display: none; }
 }
 .flow-lane--violet { --lane: #6d28d9; } .flow-lane--teal { --lane: #0f766e; }
+
+/* ---------- Flowcharts: tidy desktop alignment ---------- */
+@media (min-width: 1200px) {
+  /* Linear flow: icons, arrows and outcomes share one centre line; labels sit below */
+  .flow--linear { align-items: flex-start; padding: 48px 40px; }
+  .flow--linear .flow-step { flex: 1 1 0; gap: 6px; }
+  .flow--linear .flow-step strong { min-height: 2.5em; display: flex; align-items: flex-start; justify-content: center; }
+  .flow--linear .flow-step span:not(.flow-icon) { max-width: 180px; }
+  .flow--linear > .flow-arrow { margin-top: 38px; }
+  .flow--linear .flow-outcomes { flex: 0 0 auto; margin-top: -15px; }
+  .flow--linear .flow-outcome { min-width: 132px; }
+  .flow--linear .flow-result { flex: 0 0 auto; margin-top: -14px; }
+
+  /* Branched flow: lanes on a shared grid, boxes equal height and centred */
+  .flow--branch { align-items: center; padding: 48px 36px; }
+  .flow-lane-steps { display: grid; grid-template-columns: var(--lane-cols); align-items: stretch; gap: 0; }
+  .flow-lane-steps > .flow-arrow { align-self: center; justify-self: center; width: 18px; }
+  .flow-lane-steps > .flow-box { display: grid; align-content: center; justify-items: center; gap: 4px; min-height: 96px; padding: 14px 12px; }
+  .flow--branch .flow-box strong { text-wrap: balance; }
+  .flow--branch .flow-box span { max-width: 22ch; text-wrap: balance; }
+  .flow--branch > .flow-box { display: grid; align-content: center; min-height: 56px; padding: 0 18px; }
+  .flow-lane { padding: 14px 18px 18px; }
+  .flow-lanes { gap: 16px; }
+  .flow-skip { position: relative; align-self: center; height: 2px; margin-right: 6px; background: repeating-linear-gradient(90deg, #9a9a9a 0 6px, transparent 6px 11px); }
+  .flow-skip::after { content: ""; position: absolute; right: -2px; top: -4px; width: 8px; height: 8px; border-top: 1.6px solid #9a9a9a; border-right: 1.6px solid #9a9a9a; transform: rotate(45deg); }
+}
+@media (max-width: 1199px) { .flow-skip { display: none; } }
+@media (min-width: 1200px) {
+  .flow--linear { gap: 10px; padding: 48px 28px; }
+  .flow--linear .flow-step { min-width: 0; }
+  .flow--linear > .flow-arrow { width: 22px; }
+}

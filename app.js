@@ -192,13 +192,22 @@
         check: '<path d="M6 12.5l4 4 8-9"/>', x: '<path d="M7 7l10 10M17 7L7 17"/>',
       };
       const svg = (n) => icons[n] ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[n]}</svg>` : "";
+      const t = (v) => esc(v).replace(/e-mail/g, "e&#8209;mail"); // keep "e-mail" from breaking at the hyphen
       const node = (n) => {
-        if (n.kind === "step") return `<div class="flow-step">${n.icon ? `<span class="flow-icon">${svg(n.icon)}</span>` : ""}<strong>${esc(n.title)}</strong>${n.text ? `<span>${esc(n.text)}</span>` : ""}</div>`;
-        if (n.kind === "box") return `<div class="flow-box"><strong>${esc(n.title)}</strong>${n.text ? `<span>${esc(n.text)}</span>` : ""}</div>`;
-        if (n.kind === "pill") return `<div class="flow-pill flow-pill--${esc(n.tone || "dark")}">${esc(n.label)}</div>`;
-        if (n.kind === "result") return `<div class="flow-result"><strong>${esc(n.value)}</strong><span>${esc(n.label)}</span></div>`;
+        if (n.kind === "step") return `<div class="flow-step">${n.icon ? `<span class="flow-icon">${svg(n.icon)}</span>` : ""}<strong>${t(n.title)}</strong>${n.text ? `<span>${t(n.text)}</span>` : ""}</div>`;
+        if (n.kind === "box") return `<div class="flow-box"><strong>${t(n.title)}</strong>${n.text ? `<span>${t(n.text)}</span>` : ""}</div>`;
+        if (n.kind === "pill") return `<div class="flow-pill flow-pill--${esc(n.tone || "dark")}">${t(n.label)}</div>`;
+        if (n.kind === "result") return `<div class="flow-result"><strong>${esc(n.value)}</strong><span>${t(n.label)}</span></div>`;
         if (n.kind === "outcomes") return `<div class="flow-outcomes">${n.items.map((o) => `<div class="flow-outcome flow-outcome--${esc(o.tone)}"><span class="flow-outcome-icon">${svg(o.icon)}</span><span>${esc(o.label)}</span></div>`).join("")}</div>`;
-        if (n.kind === "decision") return `<div class="flow-decision"><div class="flow-diamond"><span>${esc(n.label)}</span></div><div class="flow-lanes">${n.branches.map((br) => `<div class="flow-lane flow-lane--${esc(br.tone)}"><span class="flow-lane-label">${esc(br.label)}</span><div class="flow-lane-steps">${br.steps.map(node).join('<span class="flow-arrow" aria-hidden="true"></span>')}</div></div>`).join("")}</div></div>`;
+        if (n.kind === "decision") {
+          // Lanes share one column grid so matching steps line up; shorter lanes start with a dashed skip line
+          const max = Math.max(...n.branches.map((br) => br.steps.length));
+          const tpl = Array(max).fill("minmax(0, 1fr)").join(" 24px ");
+          return `<div class="flow-decision"><div class="flow-diamond"><span>${t(n.label)}</span></div><div class="flow-lanes" style="--lane-cols: ${tpl}">${n.branches.map((br) => {
+            const pad = max - br.steps.length;
+            return `<div class="flow-lane flow-lane--${esc(br.tone)}"><span class="flow-lane-label">${esc(br.label)}</span><div class="flow-lane-steps">${pad ? `<span class="flow-skip" style="grid-column: span ${pad * 2}" aria-hidden="true"></span>` : ""}${br.steps.map(node).join('<span class="flow-arrow" aria-hidden="true"></span>')}</div></div>`;
+          }).join("")}</div></div>`;
+        }
         return "";
       };
       body = `<div class="flow flow--${esc(b.variant || "linear")}" role="img" aria-label="${esc(b.summary || b.title || "Fluxograma")}">${b.nodes.map(node).join('<span class="flow-arrow" aria-hidden="true"></span>')}</div>`;
