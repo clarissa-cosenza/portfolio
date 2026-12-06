@@ -390,10 +390,11 @@ window.CASES = [
       }
     ],
     gallery: [
-      g("globoplay-vitrine-2x.webp", 2880, 2378, "Vitrine por perfil de consumo", "Vitrine por perfil de consumo"),
-      g("globoplay-assinatura-2x.webp", 2880, 2160, "Minha assinatura — aproveitamento do plano", "Minha assinatura — aproveitamento do plano"),
-      g("globoplay-gratuito-2x.webp", 2880, 2160, "Minha assinatura — sugestão de upgrade no plano gratuito", "Minha assinatura — sugestão de upgrade para quem está no plano gratuito"),
-      g("globoplay-ofertas-2x.webp", 2884, 4942, "Ofertas contextuais", "Ofertas contextuais e personalizadas"),
+      g("globoplay-tela-vitrine.webp", 3840, 2349, "Vitrine por perfil de consumo", "Vitrine por perfil de consumo"),
+      g("globoplay-tela-assinatura.webp", 3840, 2170, "Minha assinatura — aproveitamento do plano", "Minha assinatura — aproveitamento do plano"),
+      g("globoplay-tela-gratuito.webp", 3840, 2170, "Minha assinatura — sugestão de upgrade no plano gratuito", "Minha assinatura — sugestão de upgrade para quem está no plano gratuito"),
+      g("globoplay-tela-ofertas.webp", 3840, 2160, "Ofertas contextuais na navegação", "Ofertas contextuais na navegação"),
+      g("globoplay-tela-degustacao.webp", 3840, 2728, "Oferta ao fim dos episódios gratuitos", "Oferta ao fim dos episódios gratuitos de uma novela"),
     ],
   },
 ];
