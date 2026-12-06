@@ -115,8 +115,8 @@ window.CASES = [
     id: "globoplay", slug: "globoplay", title: "Assinaturas e combos do Globoplay", year: "2026", dateLabel: "Outubro — 2026",
     summary: "Projeto conceitual que repensa como o Globoplay apresenta, recomenda e gerencia planos e combos, para que cada pessoa encontre a assinatura certa a partir do que gosta de assistir.",
     subtitle: "Redesenho da jornada de escolha e gerenciamento de assinaturas em um streaming com oferta híbrida: gratuita, paga e com add-ons de parceiros.",
-    cover: { url: "assets/ref/globoplay-vitrine-2x.webp", width: 2880, height: 2378, alt: "Capa do case Assinaturas e combos do Globoplay: vitrine de planos por perfil de consumo" },
-    cardImage: { url: "assets/ref/globoplay-card-2x.webp", width: 2400, height: 2400, alt: "" },
+    cover: { url: "assets/ref/globoplay-mock-vitrine.webp", width: 3840, height: 2349, alt: "Capa do case Assinaturas e combos do Globoplay: vitrine de planos por perfil de consumo" },
+    cardImage: { url: "assets/ref/globoplay-mock-card.webp", width: 3840, height: 3840, alt: "" },
     tags: [{ label: "Web", tone: "blue" }, { label: "UX Research", tone: "violet" }, { label: "Assinatura", tone: "green" }, { label: "Monetização", tone: "amber" }],
     sections: [
       { title: "Contexto", paragraphs: [
@@ -207,9 +207,9 @@ window.CASES = [
         "eyebrow": "Desk research → Como o Globoplay se posiciona",
         "intro": "O Globoplay, serviço líder de audiência em streaming no Brasil, é uma plataforma com muita diversidade de conteúdo e oferta — uma vantagem competitiva importante em um mercado fragmentado e cada vez mais disputado. Além dos conteúdos em VOD licenciados, Globo ou originais Globoplay, há uma oferta relevante e exclusiva de canais ao vivo e parcerias com outros serviços de streaming.",
         "image": {
-          "url": "assets/ref/globoplay-planos-atual.webp",
-          "width": 2320,
-          "height": 1026,
+          "url": "assets/ref/globoplay-mock-planos-atual.webp",
+          "width": 3840,
+          "height": 2160,
           "alt": "Página de planos atual do Globoplay, com os planos Padrão com anúncios, Premium e Gratuito"
         },
         "caption": "Página de planos atual do Globoplay"
@@ -390,11 +390,11 @@ window.CASES = [
       }
     ],
     gallery: [
-      g("globoplay-tela-vitrine.webp", 3840, 2349, "Vitrine por perfil de consumo", "Vitrine por perfil de consumo"),
-      g("globoplay-tela-assinatura.webp", 3840, 2170, "Minha assinatura — aproveitamento do plano", "Minha assinatura — aproveitamento do plano"),
-      g("globoplay-tela-gratuito.webp", 3840, 2170, "Minha assinatura — sugestão de upgrade no plano gratuito", "Minha assinatura — sugestão de upgrade para quem está no plano gratuito"),
-      g("globoplay-tela-ofertas-v2.webp", 3840, 2677, "Ofertas contextuais na navegação", "Ofertas contextuais na navegação"),
-      g("globoplay-tela-degustacao-v2.webp", 3840, 2160, "Oferta ao fim dos episódios gratuitos", "Oferta ao fim dos episódios gratuitos de uma novela"),
+      g("globoplay-mock-vitrine.webp", 3840, 2349, "Vitrine por perfil de consumo", "Vitrine por perfil de consumo"),
+      g("globoplay-mock-assinatura.webp", 3840, 2170, "Minha assinatura — aproveitamento do plano", "Minha assinatura — aproveitamento do plano"),
+      g("globoplay-mock-gratuito.webp", 3840, 2170, "Minha assinatura — sugestão de upgrade no plano gratuito", "Minha assinatura — sugestão de upgrade para quem está no plano gratuito"),
+      g("globoplay-mock-ofertas.webp", 3840, 2677, "Ofertas contextuais na navegação", "Ofertas contextuais na navegação"),
+      g("globoplay-mock-degustacao.webp", 3840, 2160, "Oferta ao fim dos episódios gratuitos", "Oferta ao fim dos episódios gratuitos de uma novela"),
     ],
   },
 ];
