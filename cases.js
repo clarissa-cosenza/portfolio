@@ -393,8 +393,8 @@ window.CASES = [
       g("globoplay-tela-vitrine.webp", 3840, 2349, "Vitrine por perfil de consumo", "Vitrine por perfil de consumo"),
       g("globoplay-tela-assinatura.webp", 3840, 2170, "Minha assinatura — aproveitamento do plano", "Minha assinatura — aproveitamento do plano"),
       g("globoplay-tela-gratuito.webp", 3840, 2170, "Minha assinatura — sugestão de upgrade no plano gratuito", "Minha assinatura — sugestão de upgrade para quem está no plano gratuito"),
-      g("globoplay-tela-ofertas.webp", 3840, 2160, "Ofertas contextuais na navegação", "Ofertas contextuais na navegação"),
-      g("globoplay-tela-degustacao.webp", 3840, 2728, "Oferta ao fim dos episódios gratuitos", "Oferta ao fim dos episódios gratuitos de uma novela"),
+      g("globoplay-tela-ofertas-v2.webp", 3840, 2677, "Ofertas contextuais na navegação", "Ofertas contextuais na navegação"),
+      g("globoplay-tela-degustacao-v2.webp", 3840, 2160, "Oferta ao fim dos episódios gratuitos", "Oferta ao fim dos episódios gratuitos de uma novela"),
     ],
   },
 ];
