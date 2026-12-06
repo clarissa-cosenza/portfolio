@@ -1664,3 +1664,4 @@
   .bevents-personas span { font-size: 11px; }
   .bevents-personas p { display: none; }
 }
+.flow-lane--violet { --lane: #6d28d9; } .flow-lane--teal { --lane: #0f766e; }
