@@ -256,7 +256,7 @@ window.CASES = [
           {
             "name": "Juçara Rebouças, 52 anos",
             "nickname": "Militante pela volta da locadora",
-            "plan": "Globoplay Premium",
+            "plan": "Globoplay Premium", "planTone": "pink",
             "photo": {
               "url": "assets/ref/globoplay-avatar-1.webp",
               "width": 400,
@@ -280,7 +280,7 @@ window.CASES = [
           {
             "name": "Joaquim Souza, 39 anos",
             "nickname": "Botafoguense incansável",
-            "plan": "Claro Box",
+            "plan": "Claro Box", "planTone": "red",
             "photo": {
               "url": "assets/ref/globoplay-avatar-2.webp",
               "width": 400,
@@ -301,7 +301,7 @@ window.CASES = [
           {
             "name": "Celeste Menezes, 65 anos",
             "nickname": "Controle em uma mão, o almoço na outra",
-            "plan": "Globoplay Gratuito",
+            "plan": "Globoplay Gratuito", "planTone": "blue",
             "photo": {
               "url": "assets/ref/globoplay-avatar-3.webp",
               "width": 400,

@@ -176,7 +176,7 @@
       body = `<figure class="research-image">${zoomable(b.image || {})}${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ""}</figure>`;
     } else if (b.type === "personas") {
       body = `<div class="research-personas">${b.personas.map((p) => `<article class="research-persona">
-        <header>${safeUrl(p.photo?.url) ? `<img src="${safeUrl(p.photo.url)}" alt="" width="200" height="200" loading="lazy">` : ""}<div><h3>${esc(p.name)}</h3><p>${esc(p.nickname)}</p></div>${p.plan ? `<span class="research-pill">${esc(p.plan)}</span>` : ""}</header>
+        <header>${safeUrl(p.photo?.url) ? `<img src="${safeUrl(p.photo.url)}" alt="" width="200" height="200" loading="lazy">` : ""}<div><h3>${esc(p.name)}</h3><p>${esc(p.nickname)}</p></div>${p.plan ? `<span class="research-pill"${p.planTone ? ` data-plan="${esc(p.planTone)}"` : ""}>${esc(p.plan)}</span>` : ""}</header>
         <div class="research-persona-story"><p>${esc(p.bio)}</p>${p.quote ? `<blockquote><p>${esc(p.quote)}</p><cite>${esc(p.quoteSource || "")}</cite></blockquote>` : ""}</div>
         <div class="research-cards research-cards--persona">
           <section class="research-card" data-tone="green"><h4>Forças de atração</h4>${list(p.forces)}</section>
