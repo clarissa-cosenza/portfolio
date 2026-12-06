@@ -1729,3 +1729,6 @@
 .case-inline-figure img { width: 100%; border-radius: 0; }
 .case-inline-figure figcaption { margin-top: 16px; color: var(--color-muted); font-size: var(--text-small); line-height: 1.5; }
 .case-inline-figure figcaption strong { color: #b42318; font-weight: 700; }
+
+/* Globoplay case: square corners on every container */
+[data-case="globoplay"] :is(.research-card, .research-persona, .research-pill, .research-bar-track, .research-bar, .research-image img, .research-table-row, .case-inline-figure img) { border-radius: 0; }

@@ -235,7 +235,7 @@
     return `
       ${header()}
       ${draftBar}
-      <main>
+      <main data-case="${esc(c.slug)}">
         <section class="case-hero page-shell">
           <p class="eyebrow">${esc(c.dateLabel)}</p><h1>${esc(c.title)}</h1><p class="case-subtitle">${esc(c.subtitle)}</p>
           <div class="case-hero-cover">${zoomable(c.cover || {}, true)}</div>
