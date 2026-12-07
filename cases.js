@@ -88,7 +88,7 @@ window.CASES = [
     id: "fluxo-startups", slug: "fluxo-startups", title: "Formulário de inscrição de startups em evento", year: "2025", dateLabel: "Dezembro — 2025",
     summary: "Fluxo integrado de candidatura e avaliação que centralizou inscrições, critérios de seleção e decisões da equipe responsável pela fswk26.",
     subtitle: "Desenvolvimento de uma experiência digital integrada para inscrição, recebimento e avaliação de candidaturas de startups interessadas em expor suas soluções na fswk26.",
-    cover: { url: "assets/ref/aa602512aa8bd0d320ffc864116c7473a6df822c.webp", width: 3840, height: 2160, alt: "Capa do case Formulário de startups" },
+    cover: { url: "assets/ref/aa602512aa8bd0d320ffc864116c7473a6df822c.webp", width: 3840, height: 2160, alt: "Capa do case Formulário de startups", crop: { x: 50, y: 20 } },
     cardImage: { url: "assets/ref/startups-card.webp", width: 3840, height: 3840, alt: "" },
     tags: [{ label: "Web", tone: "blue" }, { label: "Formulário", tone: "amber" }, { label: "Design system", tone: "pink" }, { label: "Ferramenta interna", tone: "teal" }],
     sections: [
@@ -122,7 +122,7 @@ window.CASES = [
     id: "globoplay", slug: "globoplay", title: "Assinaturas e combos do Globoplay", year: "2026", dateLabel: "Outubro — 2026",
     summary: "Projeto conceitual que repensa como o Globoplay apresenta, recomenda e gerencia planos e combos, para que cada pessoa encontre a assinatura certa a partir do que gosta de assistir.",
     subtitle: "Redesenho da jornada de escolha e gerenciamento de assinaturas em um streaming com oferta híbrida: gratuita, paga e com add-ons de parceiros.",
-    cover: { url: "assets/ref/globoplay-mock-vitrine.webp", width: 3840, height: 2349, alt: "Capa do case Assinaturas e combos do Globoplay: vitrine de planos por perfil de consumo" },
+    cover: { url: "assets/ref/globoplay-mock-vitrine.webp", width: 3840, height: 2349, alt: "Capa do case Assinaturas e combos do Globoplay: vitrine de planos por perfil de consumo", crop: { x: 50, y: 10 } },
     cardImage: { url: "assets/ref/globoplay-mock-card.webp", width: 3840, height: 3840, alt: "" },
     tags: [{ label: "Web", tone: "blue" }, { label: "UX Research", tone: "violet" }, { label: "Assinatura", tone: "green" }, { label: "Monetização", tone: "amber" }],
     sections: [
