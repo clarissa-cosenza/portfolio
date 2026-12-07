@@ -55,7 +55,7 @@ window.CASES = [
     id: "ticket", slug: "ticket", title: "Fluxo de check-out — Bilheteria de ingressos", year: "2026", dateLabel: "Julho — 2026",
     summary: "Redesenho da etapa de identificação da bilheteria para eliminar decisões desnecessárias e reduzir barreiras durante a compra de ingressos.",
     subtitle: "Otimizando a experiência de compra e reduzindo barreiras na jornada de aquisição de ingressos.",
-    cover: { url: "assets/ref/ticket-cover.webp", width: 3840, height: 3840, alt: "Capa do case Fluxo de check-out — Bilheteria de ingressos" },
+    cover: { url: "assets/ref/ticket-cover-wide.webp", width: 2400, height: 1091, alt: "Capa do case Fluxo de check-out — Bilheteria de ingressos" },
     cardImage: { url: "assets/ref/ticket-cover.webp", width: 3840, height: 3840, alt: "" },
     tags: [{ label: "Web", tone: "blue" }, { label: "UX/UI Design", tone: "violet" }, { label: "Checkout", tone: "green" }, { label: "Autenticação", tone: "teal" }],
     sections: [
