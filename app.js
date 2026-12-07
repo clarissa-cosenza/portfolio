@@ -148,7 +148,7 @@
         <div class="credential-gallery">
           <a class="credential-link" href="https://ux-design.muda.la/" target="_blank" rel="noreferrer"><img class="square contain" src="assets/ref/credential-muda-carreira-square.webp" alt="Identidade visual da formação Muda Carreira" width="972" height="972"></a>
           <a class="credential-link" href="https://uxdi.espm.br/" target="_blank" rel="noreferrer"><img class="square" src="assets/ref/488662b3c6edf5f492289b640d084dcce82cdff7.webp" alt="UX Design Institute em parceria com a ESPM" width="739" height="739"></a>
-          <a class="credential-link" href="https://app.coderhouse.com/login" target="_blank" rel="noreferrer"><img class="square" src="assets/ref/38e394289587bbc8736494d5deef91d52031ece6.webp" alt="Coderhouse" width="768" height="768"></a>
+          <a class="credential-link" href="https://app.coderhouse.com/login" target="_blank" rel="noreferrer"><img class="square" src="assets/ref/coderhouse-1536.webp" alt="Coderhouse" width="1536" height="1536"></a>
         </div>
       </section>
       ${contact()}
