@@ -226,13 +226,15 @@
   const casePage = (c) => {
     const personasLayout = c.layout === "personas";
     const gallery = c.gallery || [];
-    const personas = personasLayout ? gallery.slice(0, 3) : [];
-    const features = personasLayout ? gallery.slice(3) : [];
+    // personaCount lets a case keep the screen grid without persona cards (0 = no personas)
+    const nPersonas = personasLayout ? Math.max(0, Math.min(3, Number.isFinite(+c.personaCount) ? +c.personaCount : 3)) : 0;
+    const personas = gallery.slice(0, nPersonas);
+    const features = personasLayout ? gallery.slice(nPersonas) : [];
     const stream = personasLayout ? `
-      <div class="bevents-personas">${personas.map((it) => {
+      ${personas.length ? `<div class="bevents-personas">${personas.map((it) => {
         const [name, role] = (it.caption || it.alt || "").split(" — ");
         return `<article>${zoomable({ ...it.image, alt: it.alt })}<h3>${esc(name)}</h3>${role ? `<span>${esc(role)}</span>` : ""}${it.description ? `<p>${esc(it.description)}</p>` : ""}</article>`;
-      }).join("")}</div>
+      }).join("")}</div>` : ""}
       ${features.length ? `<div class="bevents-feature-gallery">
         <div class="bevents-gallery-heading"><p class="eyebrow">${esc(c.galleryEyebrow || "A experiência")}</p><h2>${esc(c.galleryTitle || "Do primeiro contato à conversa contínua")}</h2></div>
         <div class="bevents-feature-grid">${features.map((it) => `<figure><div>${zoomable({ ...it.image, alt: it.alt })}</div><figcaption>${it.caption ? `<h3>${esc(it.caption)}</h3>` : ""}${it.description ? `<p>${esc(it.description)}</p>` : ""}</figcaption></figure>`).join("")}</div>
@@ -417,7 +419,7 @@
                 <div class="cms-item cms-gal">
                   <div class="cms-gal-prev">${safeUrl(g.image?.url) ? `<img src="${safeUrl(g.image.url)}" alt="">` : ""}</div>
                   <div class="cms-gal-fields">
-                    <div class="cms-item-top"><span class="cms-item-n">Imagem ${i + 1}${d.layout === "personas" && i < 3 ? " · persona" : ""}</span><div class="cms-item-actions">${moveBtns(d.gallery, i, "gallery")}</div></div>
+                    <div class="cms-item-top"><span class="cms-item-n">Imagem ${i + 1}${d.layout === "personas" && i < (Number.isFinite(+d.personaCount) ? +d.personaCount : 3) ? " · persona" : ""}</span><div class="cms-item-actions">${moveBtns(d.gallery, i, "gallery")}</div></div>
                     ${field("Texto alternativo", `gallery.${i}.alt`, g.alt, { required: true })}
                     ${field("Legenda (opcional)", `gallery.${i}.caption`, g.caption)}
                     ${field("Descrição (opcional)", `gallery.${i}.description`, g.description, { textarea: true, rows: 2 })}
