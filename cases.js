@@ -29,10 +29,8 @@ window.CASES = [
       buttonUrl: "https://apps.apple.com/br/app/b-events/id6743121542",
       image: { url: "assets/ref/bevents-download.webp", width: 1408, height: 828, alt: "Arte de divulgação: Baixe o nosso app B.Events — tenha todos os eventos da Saúde na sua mão" },
     },
+    personaCount: 0,
     gallery: [
-      (() => { const p = g("c68d1d5f3a7cb90ee3a3fa1f5e5a6b36d7128d57.webp", 3840, 2160, "Persona Dr. Alexandre", "Dr. Alexandre — Médico, 25 anos", "Especialista que busca na tecnologia formas de superar ineficiências e acompanha startups de saúde."); p.image.crop = { zoom: 1.6, x: 50, y: 0, ox: 73, oy: 0 }; return p; })(),
-      g("dfe1632aa4e4f3de88e77af8286c0070876761b6.webp", 2731, 4096, "Persona Dulce", "Dulce — Enfermeira, 40 anos", "Referência na equipe e especialista em resolver problemas com poucos recursos, motivada pelo cuidado e pela troca de conhecimento."),
-      g("dd6fb2c00a000ab635fcff7f0d33c04ace8c4275.webp", 2370, 4096, "Persona Ricardo", "Ricardo — C-Level, 55 anos", "Diretor de uma grande farmacêutica, focado em decisões estratégicas e conexões que gerem parcerias."),
       chat("d0c4d7b076e4b14ac209716bf0b5428620790f28.webp", "Empty state — usuário sem conexões"),
       chat("eb06b5e5ced8f40e944f75a19963b7070014968f.webp", "Empty state — usuário com conexões, mas sem conversas"),
       chat("dd4c3dfe95c124bab47bd2263004df2b0bdb9e02.webp", "Lista de conversas"),
@@ -88,7 +86,7 @@ window.CASES = [
     id: "fluxo-startups", slug: "fluxo-startups", title: "Formulário de inscrição de startups em evento", year: "2025", dateLabel: "Dezembro — 2025",
     summary: "Fluxo integrado de candidatura e avaliação que centralizou inscrições, critérios de seleção e decisões da equipe responsável pela fswk26.",
     subtitle: "Desenvolvimento de uma experiência digital integrada para inscrição, recebimento e avaliação de candidaturas de startups interessadas em expor suas soluções na fswk26.",
-    cover: { url: "assets/ref/aa602512aa8bd0d320ffc864116c7473a6df822c.webp", width: 3840, height: 2160, alt: "Capa do case Formulário de startups" },
+    cover: { url: "assets/ref/aa602512aa8bd0d320ffc864116c7473a6df822c.webp", width: 3840, height: 2160, alt: "Capa do case Formulário de startups", crop: { x: 50, y: 20 } },
     cardImage: { url: "assets/ref/startups-card.webp", width: 3840, height: 3840, alt: "" },
     tags: [{ label: "Web", tone: "blue" }, { label: "Formulário", tone: "amber" }, { label: "Design system", tone: "pink" }, { label: "Ferramenta interna", tone: "teal" }],
     sections: [
@@ -122,7 +120,7 @@ window.CASES = [
     id: "globoplay", slug: "globoplay", title: "Assinaturas e combos do Globoplay", year: "2026", dateLabel: "Outubro — 2026",
     summary: "Projeto conceitual que repensa como o Globoplay apresenta, recomenda e gerencia planos e combos, para que cada pessoa encontre a assinatura certa a partir do que gosta de assistir.",
     subtitle: "Redesenho da jornada de escolha e gerenciamento de assinaturas em um streaming com oferta híbrida: gratuita, paga e com add-ons de parceiros.",
-    cover: { url: "assets/ref/globoplay-mock-vitrine.webp", width: 3840, height: 2349, alt: "Capa do case Assinaturas e combos do Globoplay: vitrine de planos por perfil de consumo" },
+    cover: { url: "assets/ref/globoplay-mock-vitrine.webp", width: 3840, height: 2349, alt: "Capa do case Assinaturas e combos do Globoplay: vitrine de planos por perfil de consumo", crop: { x: 50, y: 10 } },
     cardImage: { url: "assets/ref/globoplay-mock-card.webp", width: 3840, height: 3840, alt: "" },
     tags: [{ label: "Web", tone: "blue" }, { label: "UX Research", tone: "violet" }, { label: "Assinatura", tone: "green" }, { label: "Monetização", tone: "amber" }],
     sections: [

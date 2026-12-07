@@ -226,13 +226,15 @@
   const casePage = (c) => {
     const personasLayout = c.layout === "personas";
     const gallery = c.gallery || [];
-    const personas = personasLayout ? gallery.slice(0, 3) : [];
-    const features = personasLayout ? gallery.slice(3) : [];
+    // personaCount lets a case keep the screen grid without persona cards (0 = no personas)
+    const nPersonas = personasLayout ? Math.max(0, Math.min(3, Number.isFinite(+c.personaCount) ? +c.personaCount : 3)) : 0;
+    const personas = gallery.slice(0, nPersonas);
+    const features = personasLayout ? gallery.slice(nPersonas) : [];
     const stream = personasLayout ? `
-      <div class="bevents-personas">${personas.map((it) => {
+      ${personas.length ? `<div class="bevents-personas">${personas.map((it) => {
         const [name, role] = (it.caption || it.alt || "").split(" — ");
         return `<article>${zoomable({ ...it.image, alt: it.alt })}<h3>${esc(name)}</h3>${role ? `<span>${esc(role)}</span>` : ""}${it.description ? `<p>${esc(it.description)}</p>` : ""}</article>`;
-      }).join("")}</div>
+      }).join("")}</div>` : ""}
       ${features.length ? `<div class="bevents-feature-gallery">
         <div class="bevents-gallery-heading"><p class="eyebrow">${esc(c.galleryEyebrow || "A experiência")}</p><h2>${esc(c.galleryTitle || "Do primeiro contato à conversa contínua")}</h2></div>
         <div class="bevents-feature-grid">${features.map((it) => `<figure><div>${zoomable({ ...it.image, alt: it.alt })}</div><figcaption>${it.caption ? `<h3>${esc(it.caption)}</h3>` : ""}${it.description ? `<p>${esc(it.description)}</p>` : ""}</figcaption></figure>`).join("")}</div>
@@ -417,7 +419,7 @@
                 <div class="cms-item cms-gal">
                   <div class="cms-gal-prev">${safeUrl(g.image?.url) ? `<img src="${safeUrl(g.image.url)}" alt="">` : ""}</div>
                   <div class="cms-gal-fields">
-                    <div class="cms-item-top"><span class="cms-item-n">Imagem ${i + 1}${d.layout === "personas" && i < 3 ? " · persona" : ""}</span><div class="cms-item-actions">${moveBtns(d.gallery, i, "gallery")}</div></div>
+                    <div class="cms-item-top"><span class="cms-item-n">Imagem ${i + 1}${d.layout === "personas" && i < (Number.isFinite(+d.personaCount) ? +d.personaCount : 3) ? " · persona" : ""}</span><div class="cms-item-actions">${moveBtns(d.gallery, i, "gallery")}</div></div>
                     ${field("Texto alternativo", `gallery.${i}.alt`, g.alt, { required: true })}
                     ${field("Legenda (opcional)", `gallery.${i}.caption`, g.caption)}
                     ${field("Descrição (opcional)", `gallery.${i}.description`, g.description, { textarea: true, rows: 2 })}
@@ -676,8 +678,66 @@
     quoteObs.observe(section);
   };
 
+  // ---------- home entrance animations ----------
+  // Headlines rise word by word from behind a mask, the portrait wipes in, and the rest eases up as it scrolls into view.
+  const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+  let homeIntroAt = 0;
+  const animateHome = () => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    homeIntroAt = Date.now();
+    const splitWords = (el) => {
+      if (!el) return [];
+      const text = el.textContent.trim();
+      el.setAttribute("aria-label", text);
+      el.innerHTML = text.split(/\s+/).map((w) => `<span class="rv-mask" aria-hidden="true"><span class="rv-word">${esc(w)}</span></span>`).join(" ");
+      return [...el.querySelectorAll(".rv-word")];
+    };
+    const run = (el, frames, { duration = 900, delay = 0 } = {}) => { el.classList.remove("rv-pending"); return el.animate(frames, { duration, delay, easing: EASE, fill: "backwards" }); };
+    const rise = [{ transform: "translateY(110%)" }, { transform: "translateY(0)" }];
+    const fadeUp = [{ opacity: 0, transform: "translateY(28px)" }, { opacity: 1, transform: "translateY(0)" }];
+    const wipe = [{ clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0 0 0 0)" }];
+    const settle = [{ transform: "scale(1.22)" }, { transform: "scale(1)" }];
+    [...app.querySelectorAll(".site-header > *")].forEach((el, i) => run(el, [{ opacity: 0, transform: "translateY(-12px)" }, { opacity: 1, transform: "none" }], { duration: 700, delay: 60 * i }));
+    splitWords(app.querySelector(".home-editorial-profile h1")).forEach((w, i) => run(w, rise, { duration: 1100, delay: 150 + i * 90 }));
+    splitWords(app.querySelector(".home-editorial-intro h2")).forEach((w, i) => run(w, rise, { duration: 1000, delay: 380 + i * 32 }));
+    const portrait = app.querySelector(".home-editorial-portrait > .zoomable-image");
+    if (portrait) { run(portrait, wipe, { duration: 1300, delay: 300 }); const im = portrait.querySelector("img"); if (im) run(im, settle, { duration: 1800, delay: 300 }); }
+    [...app.querySelectorAll(".home-editorial-location, .home-editorial-description, .home-editorial-link, .home-editorial-links")].forEach((el, i) => run(el, fadeUp, { delay: 800 + i * 110 }));
+    const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      io.unobserve(en.target);
+      en.target._reveal?.();
+    }), { threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
+    const onView = (el, fn) => { if (!el) return; el._reveal = fn; io.observe(el); };
+    const pending = (els) => els.forEach((el) => el && el.classList.add("rv-pending"));
+    const principles = app.querySelector(".home-editorial-principles");
+    if (principles) {
+      const items = [principles.querySelector(".home-editorial-label"), ...principles.querySelectorAll("article")];
+      pending(items);
+      onView(principles, () => items.forEach((el, i) => el && run(el, fadeUp, { delay: i * 120 })));
+    }
+    app.querySelectorAll(".portfolio-card").forEach((card, n) => {
+      const box = card.querySelector(".portfolio-image"), im = box?.querySelector("img");
+      const text = [...card.querySelectorAll(".portfolio-meta, .portfolio-description, .case-tags")];
+      pending([box, ...text]);
+      const lag = (n % 2) * 140;
+      onView(card, () => {
+        if (box) run(box, wipe, { duration: 1200, delay: lag });
+        if (im) run(im, settle, { duration: 1700, delay: lag });
+        text.forEach((el, i) => run(el, fadeUp, { delay: lag + 350 + i * 100 }));
+      });
+    });
+    app.querySelectorAll(".contact").forEach((sec) => {
+      const h = sec.querySelector("h2"), rest = [...sec.querySelectorAll(".contact-copy p, .contact-actions")];
+      const words = splitWords(h);
+      pending(rest);
+      words.forEach((w) => w.classList.add("rv-pending"));
+      onView(sec, () => { words.forEach((w, i) => run(w, rise, { duration: 1000, delay: i * 70 })); rest.forEach((el, i) => run(el, fadeUp, { delay: 300 + i * 120 })); });
+    });
+  };
+
   // ---------- router ----------
-  let lastRoute = null;
+  let lastRoute = null, lastHtml = "";
   function render() {
     const route = decodeURIComponent(location.hash.replace(/^#\/?/, "")).split("?")[0].replace(/\/$/, "") || "home";
     const sameRoute = route === lastRoute;
@@ -699,10 +759,14 @@
       if (visible) title = `${c.title} — Clarissa Cosenza`;
     }
     if (!sameRoute) closeLightbox();
-    app.innerHTML = html;
     document.title = title;
+    // A refresh that would draw the same page (e.g. the case list arriving from the database) leaves the DOM, and any running animation, alone
+    if (sameRoute && html === lastHtml) return;
+    app.innerHTML = html;
+    lastHtml = html;
     scrollTo(0, sameRoute ? y : 0);
     if (!sameRoute) animateQuote();
+    if (route === "home" && (!sameRoute || Date.now() - homeIntroAt < 2500)) animateHome();
     lastRoute = route;
   }
   addEventListener("hashchange", () => { if (!location.hash.startsWith("#admin")) { state.notice = ""; } render(); });

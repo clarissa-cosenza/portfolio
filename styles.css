@@ -1730,6 +1730,25 @@
 .case-inline-figure figcaption { margin-top: 16px; color: var(--color-muted); font-size: var(--text-small); line-height: 1.5; }
 .case-inline-figure figcaption strong { color: #b42318; font-weight: 700; }
 
+/* ---------- Case cover: a wide, shorter band instead of a full-screen image ---------- */
+.case-hero { padding-bottom: 80px; }
+.case-hero-cover { margin-top: 56px; }
+.case-hero-cover > .zoomable-image > img { aspect-ratio: 2.2 / 1; max-height: 56vh; object-fit: cover; object-position: center; }
+@media (max-width: 900px) {
+  .case-hero-cover > .zoomable-image > img { aspect-ratio: 16 / 10; max-height: none; }
+}
+@media (max-width: 520px) {
+  .case-hero-cover { margin-top: 40px; }
+  .case-hero-cover > .zoomable-image > img { aspect-ratio: 4 / 3; }
+}
+
+/* ---------- Home entrance animations ---------- */
+/* Each word sits in a clipping mask; a little bottom padding keeps descenders (g, p, j) from being cut */
+.rv-mask { display: inline-block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; vertical-align: top; }
+.rv-word { display: inline-block; will-change: transform; }
+.rv-pending { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .rv-pending { opacity: 1; } }
+
 /* Closing call to action: copy on the left, art on the right */
 .case-cta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 440px); align-items: center; gap: clamp(32px, 5vw, 80px); padding-block: 60px 20px; }
 .case-cta-copy { display: grid; justify-items: start; gap: 18px; min-width: 0; }
