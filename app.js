@@ -716,24 +716,7 @@
       pending(items);
       onView(principles, () => items.forEach((el, i) => el && run(el, fadeUp, { delay: i * 120 })));
     }
-    app.querySelectorAll(".portfolio-card").forEach((card, n) => {
-      const box = card.querySelector(".portfolio-image"), im = box?.querySelector("img");
-      const text = [...card.querySelectorAll(".portfolio-meta, .portfolio-description, .case-tags")];
-      pending([box, ...text]);
-      const lag = (n % 2) * 140;
-      onView(card, () => {
-        if (box) run(box, wipe, { duration: 1200, delay: lag });
-        if (im) run(im, settle, { duration: 1700, delay: lag });
-        text.forEach((el, i) => run(el, fadeUp, { delay: lag + 350 + i * 100 }));
-      });
-    });
-    app.querySelectorAll(".contact").forEach((sec) => {
-      const h = sec.querySelector("h2"), rest = [...sec.querySelectorAll(".contact-copy p, .contact-actions")];
-      const words = splitWords(h);
-      pending(rest);
-      words.forEach((w) => w.classList.add("rv-pending"));
-      onView(sec, () => { words.forEach((w, i) => run(w, rise, { duration: 1000, delay: i * 70 })); rest.forEach((el, i) => run(el, fadeUp, { delay: 300 + i * 120 })); });
-    });
+    // From the project cards down the page stays still
   };
 
   // ---------- router ----------
