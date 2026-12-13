@@ -370,7 +370,7 @@
       <main data-case="${esc(c.slug)}">
         <section class="case-hero page-shell">
           <p class="eyebrow">${esc(c.dateLabel)}</p><h1>${esc(c.title)}</h1><p class="case-subtitle">${esc(c.subtitle)}</p>
-          <div class="case-hero-cover">${zoomable(c.cover || {}, true)}${safeUrl(c.badge?.url) ? (() => { const img = `<img src="${safeUrl(c.badge.url)}" alt="${esc(c.badge.alt || "")}" width="232" height="232">`; return /^https:\/\//.test(c.badge.href || "") ? `<a class="case-badge" href="${esc(c.badge.href)}" target="_blank" rel="noreferrer">${img}</a>` : `<span class="case-badge">${img}</span>`; })() : ""}</div>
+          <div class="case-hero-cover">${zoomable(c.cover || {}, true)}${safeUrl(c.badge?.url) ? (() => { const img = `<img src="${safeUrl(c.badge.url)}" alt="${esc(c.badge.alt || "")}" width="464" height="464">`; return /^https:\/\//.test(c.badge.href || "") ? `<a class="case-badge" href="${esc(c.badge.href)}" target="_blank" rel="noreferrer">${img}</a>` : `<span class="case-badge">${img}</span>`; })() : ""}</div>
           ${tagsHtml(c.tags, true)}
         </section>
         ${(() => {
