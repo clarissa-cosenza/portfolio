@@ -1959,3 +1959,31 @@
 }
 .case-badge img { display: block; width: 100%; height: 100%; }
 a.case-badge:hover { transform: translateY(-50%) rotate(4deg) scale(1.04); }
+
+/* ---------- Flow that forks on a question and merges back (vertical at every width) ---------- */
+.flow--fork { flex-direction: column; align-items: center; gap: 10px; padding: 40px clamp(16px, 4vw, 40px); overflow: visible; }
+.flow--fork > .flow-arrow, .flow-fork-branch > .flow-arrow { align-self: center; width: 12px; height: 26px; margin: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 28' fill='none' stroke='%23111' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 1v25M1 21l5 5 5-5'/%3E%3C/svg%3E"); }
+.flow--fork > .flow-box { display: grid; justify-items: center; width: min(100%, 320px); min-height: 0; padding: 14px 18px; white-space: normal; }
+.flow--fork .flow-box strong { font-size: var(--text-body); }
+.flow--fork .flow-box span { max-width: 30ch; font-size: var(--text-small); text-wrap: balance; }
+.flow--fork .flow-pill { max-width: none; padding: 14px 22px; font-size: var(--text-body); }
+.flow-fork { display: grid; justify-items: center; width: min(100%, 760px); }
+.flow-fork .flow-diamond { width: 104px; height: 104px; }
+.flow-fork .flow-diamond::before { width: 74px; height: 74px; }
+/* bracket from the question down to both branches, and back up to one path */
+.flow-fork-split, .flow-fork-merge { width: 50%; height: 22px; border: 1.6px solid #111; }
+.flow-fork-split { border-bottom: 0; border-radius: 12px 12px 0 0; }
+.flow-fork-merge { position: relative; height: 26px; border-top: 0; border-radius: 0 0 12px 12px; }
+.flow-fork-merge::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1.6px; height: 12px; background: #111; transform: translateX(-50%); }
+.flow-fork-branches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; width: 100%; }
+.flow-fork-branch { display: grid; align-content: start; justify-items: center; gap: 12px; padding: 14px 16px 18px; border-top: 3px solid var(--lane); border-radius: 0 0 14px 14px; background: color-mix(in srgb, var(--lane) 7%, transparent); }
+.flow-fork-branch .flow-lane-label { justify-self: center; }
+.flow-fork-branch > .flow-box { justify-items: center; width: 100%; }
+.flow-fork-skip { display: grid; align-content: center; justify-items: center; gap: 10px; min-height: 100%; color: var(--color-muted); font-size: var(--text-small); text-align: center; text-wrap: balance; }
+.flow-fork-skip::before { content: ""; width: 2px; height: 44px; background: repeating-linear-gradient(180deg, #9a9a9a 0 6px, transparent 6px 11px); }
+@media (max-width: 520px) {
+  .flow-fork-branches { gap: 8px; }
+  .flow-fork-branch { padding: 12px 10px 14px; }
+  .flow-fork-branch .flow-box { padding: 12px 10px; }
+  .flow--fork .flow-box span { font-size: var(--text-label); }
+}
