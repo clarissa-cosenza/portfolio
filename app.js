@@ -311,6 +311,10 @@
         if (n.kind === "pill") return `<div class="flow-pill flow-pill--${esc(n.tone || "dark")}">${t(n.label)}</div>`;
         if (n.kind === "result") return `<div class="flow-result"><strong>${esc(n.value)}</strong><span>${t(n.label)}</span></div>`;
         if (n.kind === "outcomes") return `<div class="flow-outcomes">${n.items.map((o) => `<div class="flow-outcome flow-outcome--${esc(o.tone)}"><span class="flow-outcome-icon">${svg(o.icon)}</span><span>${esc(o.label)}</span></div>`).join("")}</div>`;
+        if (n.kind === "fork") {
+          // Question that splits into side-by-side branches which then merge back into one path
+          return `<div class="flow-fork"><div class="flow-diamond"><span>${t(n.label)}</span></div><span class="flow-fork-split" aria-hidden="true"></span><div class="flow-fork-branches">${n.branches.map((br) => `<div class="flow-fork-branch flow-lane--${esc(br.tone)}"><span class="flow-lane-label">${esc(br.label)}</span>${(br.steps || []).length ? br.steps.map(node).join('<span class="flow-arrow" aria-hidden="true"></span>') : `<span class="flow-fork-skip">${t(br.note || "segue direto")}</span>`}</div>`).join("")}</div><span class="flow-fork-merge" aria-hidden="true"></span></div>`;
+        }
         if (n.kind === "decision") {
           // Lanes share one column grid so matching steps line up; shorter lanes start with a dashed skip line
           const max = Math.max(...n.branches.map((br) => br.steps.length));
