@@ -828,13 +828,19 @@
 }
 
 .case-result {
-  max-width: 1000px;
-  padding-block: 90px;
-  font-size: var(--text-h2);
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.04em;
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding-block: 72px;
   text-align: center;
+}
+
+.case-result > p:last-child {
+  max-width: 760px;
+  font-size: clamp(21px, 1.9vw, 26px);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
 }
 
 .case-image-stream {
