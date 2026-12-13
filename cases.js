@@ -1,6 +1,5 @@
-const PERSONA_DESC = "Interface desenhada para tornar as conexões mais simples, contextualizadas e fáceis de gerenciar.";
 const g = (file, w, h, alt, caption = null, description = null) => ({ image: { url: `assets/ref/${file}`, width: w, height: h, alt }, alt, caption, description });
-const chat = (file, caption) => g(file, 4000, 4000, "Tela da experiência de chat do B.Events", caption, PERSONA_DESC);
+const chat = (file, caption, description) => g(file, 4000, 4000, "Tela da experiência de chat do B.Events", caption, description);
 const tela = (file, w = 3840, h = 2160, caption = null) => g(file, w, h, "Tela do projeto", caption);
 
 window.CASES = [
@@ -31,24 +30,24 @@ window.CASES = [
     },
     personaCount: 0,
     gallery: [
-      chat("d0c4d7b076e4b14ac209716bf0b5428620790f28.webp", "Empty state — usuário sem conexões"),
-      chat("eb06b5e5ced8f40e944f75a19963b7070014968f.webp", "Empty state — usuário com conexões, mas sem conversas"),
-      chat("dd4c3dfe95c124bab47bd2263004df2b0bdb9e02.webp", "Lista de conversas"),
-      chat("2c4312f0a4e5fabb339ca48d7e1f516933fd601a.webp", "Filtro por eventos"),
-      chat("72028fc5d7d498f2ada2c45add79bd7fde2b9cd5.webp", "Leitor de QR Code"),
-      chat("4e17596444ffe423dc386e51acc2896b1443437e.webp", "Conversa individual com perfil contextualizado"),
-      chat("67ae15008c146a4fcd69476968d72b626e9b1243.webp", "Dados do contato"),
-      chat("4566bd4624a0ee26b9f3aedf21826a569c68691b.webp", "Conexão bloqueada"),
-      chat("d8d05fecf6980d25ef3f820c181714a1bc312436.webp", "Criar uma nova conversa"),
-      chat("311baa9e67cdb4b4164a1312173080625dd164a1.webp", "Criar uma conversa em grupo"),
-      chat("bcbe40b7496dc9ea1090b6dfcc63c24c2ec4248e.webp", "Conversa em grupo"),
-      chat("f0503fffac078921b12ee5f1f115acee509f9f39.webp", "Citar mensagem no chat"),
-      chat("c4eebafa45bb9990e5cc213520a4ef1e3caccfbb.webp", "Conversas em fio (threads)"),
-      chat("cd9edfa0fd80ef216ab99347f6ad36aa916f99e6.webp", "Respostas da conversa em fio"),
-      chat("ab01ee4b4d43876fd208cf8cb87069f04dc1caa0.webp", "Reações às mensagens"),
-      chat("c785ac830769c60d78d00d1343d5f58a3ebe0627.webp", "Informações do grupo"),
-      chat("fbc277cfd0dd05deda3cba014ab169f983662b3c.webp", "Edição de grupo"),
-      chat("9f550d6fe9806759c77045162013ee880b3a2797.webp", "Gerenciamento de membros do grupo"),
+      chat("d0c4d7b076e4b14ac209716bf0b5428620790f28.webp", "Empty state — usuário sem conexões", "Sem conexões ainda, a tela sugere pessoas da comunidade para o usuário dar o primeiro passo."),
+      chat("eb06b5e5ced8f40e944f75a19963b7070014968f.webp", "Empty state — usuário com conexões, mas sem conversas", "Quem já tem conexões, mas ainda não conversou, vê os contatos recentes com um atalho para puxar assunto."),
+      chat("dd4c3dfe95c124bab47bd2263004df2b0bdb9e02.webp", "Lista de conversas", "Conversas individuais e em grupo ficam reunidas em uma única lista, com busca, filtros e destaque para mensagens não lidas."),
+      chat("2c4312f0a4e5fabb339ca48d7e1f516933fd601a.webp", "Filtro por eventos", "Filtrar por eventos em comum ajuda a reencontrar conversas a partir do contexto em que as conexões surgiram."),
+      chat("72028fc5d7d498f2ada2c45add79bd7fde2b9cd5.webp", "Leitor de QR Code", "Escanear o crachá transforma um encontro presencial no evento em uma conexão dentro do app."),
+      chat("4e17596444ffe423dc386e51acc2896b1443437e.webp", "Conversa individual com perfil contextualizado", "Um card com cargo, empresa e eventos em comum abre a conversa e dá contexto sobre quem está do outro lado."),
+      chat("67ae15008c146a4fcd69476968d72b626e9b1243.webp", "Dados do contato", "Conexões e grupos em comum ficam visíveis, reforçando os pontos de afinidade entre as pessoas."),
+      chat("4566bd4624a0ee26b9f3aedf21826a569c68691b.webp", "Conexão bloqueada", "Mensagens só circulam entre conexões. Fora disso, a conversa fica bloqueada, com a opção de se conectar ou apagá-la."),
+      chat("d8d05fecf6980d25ef3f820c181714a1bc312436.webp", "Criar uma nova conversa", "Para iniciar uma conversa, o usuário busca entre suas conexões, com as mais recentes em destaque e um índice alfabético."),
+      chat("311baa9e67cdb4b4164a1312173080625dd164a1.webp", "Criar uma conversa em grupo", "Os membros escolhidos ficam visíveis no topo durante a criação do grupo, junto com o limite de participantes."),
+      chat("bcbe40b7496dc9ea1090b6dfcc63c24c2ec4248e.webp", "Conversa em grupo", "O nome de quem enviou cada mensagem aparece em destaque, facilitando acompanhar quem disse o quê."),
+      chat("f0503fffac078921b12ee5f1f115acee509f9f39.webp", "Citar mensagem no chat", "Citar uma mensagem deixa claro a que a resposta se refere, mesmo em grupos movimentados."),
+      chat("c4eebafa45bb9990e5cc213520a4ef1e3caccfbb.webp", "Conversas em fio (threads)", "Respostas em fio abrem conversas paralelas sem interromper o fluxo principal do grupo."),
+      chat("cd9edfa0fd80ef216ab99347f6ad36aa916f99e6.webp", "Respostas da conversa em fio", "Ao abrir o fio, todas as respostas aparecem reunidas a partir da mensagem original."),
+      chat("ab01ee4b4d43876fd208cf8cb87069f04dc1caa0.webp", "Reações às mensagens", "Reações permitem responder com um toque e mostram quem reagiu com cada emoji."),
+      chat("c785ac830769c60d78d00d1343d5f58a3ebe0627.webp", "Informações do grupo", "A tela do grupo reúne a lista de membros, a busca e os atalhos para editar o grupo ou adicionar pessoas."),
+      chat("fbc277cfd0dd05deda3cba014ab169f983662b3c.webp", "Edição de grupo", "Nome e imagem do grupo podem ser alterados rapidamente, sem sair da tela de informações."),
+      chat("9f550d6fe9806759c77045162013ee880b3a2797.webp", "Gerenciamento de membros do grupo", "Ao tocar em um membro, quem criou o grupo vê o perfil e pode compartilhar o contato ou removê-lo."),
     ],
   },
   {
