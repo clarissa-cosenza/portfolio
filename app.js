@@ -176,10 +176,108 @@
 
   // ---------- research blocks (slides rebuilt as real text) ----------
   const list = (items = []) => `<ul>${items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
+  // ---------- design system of the startups form, rebuilt from its Figma components ----------
+  const designSystem = () => {
+    const ic = (f, w = 24, h = w, alt = "") => `<img src="assets/ds/${f}" width="${w}" height="${h}" alt="${alt}" loading="lazy">`;
+    const card = (label, body, wide = false) => `<section class="ds-card${wide ? " ds-card--wide" : ""}"><h3 class="ds-label">${label}</h3>${body}</section>`;
+    // one form field: state = default | focus | filled | error
+    const field = ({ label, state, value = "", placeholder = "", counter = "", info = false, kind = "text", msg = "" }) => {
+      const caret = state === "focus" ? '<span class="ds-caret"></span>' : "";
+      const text = value ? `<span class="ds-value">${value}${caret}</span>` : `<span class="ds-placeholder">${placeholder}</span>${caret}`;
+      const after = state === "filled" ? ic("check.svg") : state === "error" ? ic("error.svg") : '<span class="ds-icon-gap"></span>';
+      let control;
+      if (kind === "phone") control = `<div class="ds-input ds-input--ddi">${ic("brasil.svg", 27, 19)}<span class="ds-value">+55</span></div><div class="ds-input">${text}</div>`;
+      else if (kind === "select") control = `<div class="ds-input ds-input--select"><span class="ds-select-text">${text}</span>${ic("chevron.svg")}</div>`;
+      else control = `<div class="ds-input${kind === "textarea" ? " ds-input--area" : ""}">${text}</div>`;
+      return `<div class="ds-field" data-state="${state}">
+        <div class="ds-field-label"><span>${label}<b>*</b></span>${info ? ic("info.svg", 18) : ""}${counter ? `<small>${counter}</small>` : ""}</div>
+        <div class="ds-field-row">${control}${after}</div>
+        <p class="ds-field-msg">${msg}</p>
+      </div>`;
+    };
+    const rows = [
+      { label: "E-mail", values: [{ placeholder: "nome@empresa.com" }, { value: "maria@vital" }, { value: "maria@vitalis.com" }, { value: "maria@vitalis", msg: "E-mail inválido" }] },
+      { label: "Nome da startup", info: true, values: [{ counter: "0/15" }, { value: "Vitalis", counter: "7/15" }, { value: "Vitalis Saúde", counter: "13/15" }, { value: "Vitalis Saúde Digital", counter: "21/15", msg: "Limite de caracteres ultrapassado" }] },
+      { label: "Segmento", kind: "select", values: [{ placeholder: "Selecione" }, { placeholder: "Selecione" }, { value: "Healthtech" }, { placeholder: "Selecione", msg: "Campo obrigatório" }] },
+      { label: "Celular", kind: "phone", values: [{}, { value: "(21) 9" }, { value: "(21) 97450-1567" }, { value: "(21) 8745", msg: "Número inválido" }] },
+      { label: "Descreva a solução", kind: "textarea", values: [{ counter: "0/250" }, { value: "Plataforma que conecta", counter: "22/250" }, { value: "Conecta clínicas a pacientes com triagem por IA.", counter: "64/250" }, { value: "Conecta clínicas a pacientes com triagem por IA e prontuário...", counter: "263/250", msg: "Limite de caracteres ultrapassado" }] },
+    ];
+    const states = [["default", "Padrão"], ["focus", "Foco"], ["filled", "Preenchido"], ["error", "Erro"]];
+    const fields = `<div class="ds-states">${states.map(([st, name], i) => `<div class="ds-state"><p class="ds-state-name">${name}</p>${rows.map((r) => field({ ...r, ...r.values[i], state: st })).join("")}</div>`).join("")}</div>`;
+
+    const steps = ["100", "113", "125", "200", "300", "400", "500", "525", "550", "575", "600"];
+    const palette = {
+      Pear: ["#f1ffce", "#e4ff98", "#d7ff25", "#c5f000", "#b5dd00", "#a3c800", "#8cac00", "#7b9800", "#667f00", "#506500", "#374400"],
+      Avocado: ["#e5fff1", "#cdffe4", "#b1ffd7", "#00ffa1", "#00f08b", "#00d97e", "#01bc6d", "#00a65e", "#008a4e", "#006c3b", "#004a27"],
+      Apricot: ["#fff9f3", "#fff2e9", "#ffecde", "#ffd7bd", "#ffbd90", "#fe9c53", "#ff7101", "#e86200", "#c25200", "#9b3f00", "#6a2900"],
+      Sky: ["#f0fbff", "#e4f8ff", "#d7f5ff", "#a7ebff", "#5cdefe", "#00ccff", "#00b0e1", "#009bc7", "#0082a6", "#006583", "#01455a"],
+    };
+    const colors = `<div class="ds-palette-scroll"><div class="ds-palette" role="table" aria-label="Paleta de cores">
+      <div role="row"><span role="columnheader"></span>${steps.map((n) => `<span role="columnheader">${n}</span>`).join("")}</div>
+      ${Object.entries(palette).map(([name, hexes]) => `<div role="row"><span role="rowheader">${name}</span>${hexes.map((h, i) => `<span role="cell" style="background:${h}" title="${name} ${steps[i]} · ${h}"></span>`).join("")}</div>`).join("")}
+    </div></div>`;
+
+    const levels = [
+      ["rocket.svg", "Rocket", "Protótipo de Produto", "representação da solução, que pode ser gráfica/material em escala reduzida (não funcional) ou uma versão inicial da solução que seja funcional, mas que ainda não teve iniciado o seu processo de validação.", true],
+      ["runner.svg", "Runner", "Mínimo Produto Viável (MVP) Validado", "nestes casos, admitem-se as startups com MVP e que tenham iniciado a comercialização da solução, a título de validação, há no máximo 5 anos.", false],
+      ["walker.svg", "Walker", "Comercialização e Expansão", "startups com solução validada e já comercializada, focadas em crescimento, aumento de mercado e fortalecimento da operação para escalar o negócio.", false],
+    ];
+    const selectors = `<div class="ds-selectors">${levels.map(([icon, name, strong, text, on]) => `<div class="ds-selector${on ? " is-on" : ""}"><span class="ds-selector-icon">${ic(icon, 16)}</span><div><p class="ds-selector-name">${name}</p><p><strong>${strong}</strong>: ${text}</p></div>${ic(on ? "radio-on.svg" : "radio-off.svg", 20)}</div>`).join("")}</div>`;
+
+    const nav = `<div class="ds-nav">
+      <div class="ds-navbar"><img src="assets/ds/logo-fswk.webp" width="131" height="80" alt="fswk Rio" loading="lazy"><img class="ds-avatar" src="assets/ds/avatar.webp" width="44" height="44" alt="" loading="lazy"></div>
+      <div class="ds-phone">
+        <div class="ds-statusbar"><span>10:48</span><span class="ds-island"></span><span class="ds-levels">${ic("cell.svg", 19, 12)}${ic("wifi.svg", 17, 12)}${ic("battery.svg", 27, 14)}</span></div>
+        <div class="ds-navbar ds-navbar--mobile"><img src="assets/ds/logo-fswk.webp" width="66" height="40" alt="fswk Rio" loading="lazy"><img class="ds-avatar" src="assets/ds/avatar.webp" width="40" height="40" alt="" loading="lazy"></div>
+      </div>
+    </div>`;
+
+    const controls = `<div class="ds-controls">
+      <div class="ds-controls-row">
+        <div class="ds-buttons"><span class="ds-btn ds-btn--secondary">Voltar</span><span class="ds-btn ds-btn--primary">Próximo</span></div>
+        <div class="ds-toggles">${ic("radio-off.svg", 20)}<span class="ds-checkbox"></span>${ic("radio-on.svg", 20)}${ic("check-on.svg", 20)}</div>
+      </div>
+      <div class="ds-buttons ds-buttons--disabled"><span class="ds-btn ds-btn--secondary">Voltar</span><span class="ds-btn ds-btn--primary">Próximo</span></div>
+      <div class="ds-footer"><span>${ic("globe.svg")}Site #fswk26</span><span>${ic("whatsapp.svg")}Fale Conosco</span></div>
+      <div class="ds-progress"><div>${Array.from({ length: 8 }, (_, i) => `<span${i < 3 ? ' class="is-done"' : ""}></span>`).join("")}</div><small>3 de 8</small></div>
+    </div>`;
+
+    const uploads = `<div class="ds-uploads">
+      <div class="ds-upload ds-upload--empty">${ic("upload.svg")}<strong>Adicione seu arquivo</strong></div>
+      <div class="ds-upload"><div class="ds-upload-file">${ic("doc.svg", 40)}<div><strong class="is-ok">PitchDeckAbimed.pdf</strong><span>20 KB</span></div>${ic("delete.svg")}</div><p><u>Substituir arquivo</u> • <u>Fazer download</u></p></div>
+      <div class="ds-upload is-error"><div class="ds-upload-file">${ic("doc-error.svg", 40)}<div><strong>Document.pdf</strong><span>Falha no upload, tente novamente</span></div>${ic("delete.svg")}</div><p><u>Reenviar arquivo</u></p></div>
+    </div>`;
+
+    const status = [
+      ["st-analise.svg", "Candidatura em análise", "Avaliação da candidatura.", true],
+      ["st-entrevista-off.svg", "Entrevista agendada", "Realização de entrevista com o responsável pela startup."],
+      ["st-radar-off.svg", "Radar de Inovação", "Preenchimento do Radar de Inovação por parte do responsável pela candidatura.", false, true],
+      ["st-validacao.svg", "Validação dos dados", "Revisão e confirmação dos dados enviados."],
+      ["st-aprovacao.svg", "Aprovação final", "Publicação da startup como uma parceira oficial da fswk26."],
+    ];
+    const timeline = `<ol class="ds-timeline">${status.map(([icon, t, d, on, whole]) => `<li${on ? ' class="is-on"' : ""}><span class="ds-step${whole ? " ds-step--whole" : ""}">${whole ? ic(icon, 29) : ic(icon, 20)}</span><div><p>${t}</p><small>${d}</small></div></li>`).join("")}</ol>`;
+
+    const segNames = ["Marketplace & Plataformas Digitais", "Telemedicina & Telesaúde", "Bem-Estar & Saúde Mental", "Biotecnologia e Terapias Avançadas", "Dispositivos Médicos, IoT & Wearables", "Home Care", "Saúde Populacional & Corporativa", "Medicina Alternativa & Integrativa", "Medicina Diagnóstica & Point of Care", "Genômica & Medicina de Precisão", "Cannabis Medicinal", "Educação e Capacitação", "Seguros & Benefícios", "Gestão & Serviços", "Fintech", "Saúde da Mulher", "Pesquisa Clínica", "Longevidade", "Operadoras e Saúde Suplementar", "Promoção da Saúde", "Outro"];
+    const icons = `<ul class="ds-icons">${segNames.map((n, i) => `<li title="${n}">${ic(`seg-${String(i + 1).padStart(2, "0")}.svg`, i === 15 ? 20 : 16, i === 15 ? 20 : 16, n)}</li>`).join("")}</ul>`;
+
+    return `<div class="ds-panel">
+      ${card("Campos de formulário · Estados", fields, true)}
+      ${card("Cores", colors, true)}
+      ${card("Cards de seleção · Nível de maturidade", selectors, true)}
+      ${card("Navegação", nav)}
+      ${card("Botões e controles", controls)}
+      ${card("Upload de arquivos", uploads)}
+      ${card("Status da candidatura", timeline)}
+      ${card("Ícones · Segmentos de atuação", icons, true)}
+    </div>`;
+  };
+
   const researchBlock = (b) => {
     const head = `${b.eyebrow ? `<p class="eyebrow">${esc(b.eyebrow)}</p>` : ""}${b.title ? `<h2>${esc(b.title)}</h2>` : ""}${b.intro ? `<p class="research-intro">${esc(b.intro)}${b.introStrong ? ` <strong>${esc(b.introStrong)}</strong>` : ""}</p>` : ""}${b.source ? `<p class="research-source">Fonte: ${esc(b.source)}</p>` : ""}`;
     let body = "";
-    if (b.type === "chart") {
+    if (b.type === "designSystem") {
+      body = designSystem();
+    } else if (b.type === "chart") {
       const max = Math.max(...b.bars.map((x) => x.value));
       body = `<figure class="research-chart">${b.chartTitle ? `<figcaption><strong>${esc(b.chartTitle)}</strong>${b.chartSource ? `<span>Fontes: ${esc(b.chartSource)}</span>` : ""}</figcaption>` : ""}<ul>${b.bars.map((x, i) => `<li><span class="research-bar-label">${esc(x.label)}</span><span class="research-bar-track"><span class="research-bar" style="width:${(x.value / max) * 100}%;--i:${i}"></span></span><span class="research-bar-value">~${x.value}%</span></li>`).join("")}</ul></figure>`;
     } else if (b.type === "cards") {
