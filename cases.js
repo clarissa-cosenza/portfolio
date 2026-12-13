@@ -99,9 +99,10 @@ window.CASES = [
       { title: "Solução", paragraphs: [
         "A solução foi desenvolver um formulário de inscrição integrado à plataforma interna da empresa, conectando a experiência de candidatura ao processo de avaliação das startups.",
         "Cada inscrição enviada era automaticamente disponibilizada na intranet, onde os responsáveis podiam consultar as informações e registrar o aceite ou a recusa de cada candidatura.",
-        "Essa integração centralizou as etapas de inscrição e avaliação em um único ambiente, evitando ferramentas externas e reduzindo a fragmentação operacional."] },
+        "Essa integração centralizou as etapas de inscrição e avaliação em um único ambiente, evitando ferramentas externas e reduzindo a fragmentação operacional.",
+        "Ao final do processo seletivo, cerca de 220 startups foram aprovadas e tiveram a oportunidade de expor suas soluções durante a fswk26."] },
     ],
-    result: "Ao final do processo seletivo, cerca de 220 startups foram aprovadas e tiveram a oportunidade de expor suas soluções durante a fswk26.",
+    result: null,
     research: [{"type": "flow", "title": "Fluxograma do produto", "variant": "linear", "summary": "Fluxo: site da fswk, formulário de candidatura, banco de dados interno, avaliação na intranet com aceite ou recusa, resultando em 220 startups aprovadas.", "nodes": [{"kind": "step", "icon": "laptop", "title": "Site da fswk", "text": "Acesso ao formulário de inscrição"}, {"kind": "step", "icon": "form", "title": "Formulário de candidatura", "text": "Preenchimento e envio das informações"}, {"kind": "step", "icon": "database", "title": "Banco de dados interno", "text": "Registro da candidatura"}, {"kind": "step", "icon": "monitor", "title": "Intranet", "text": "Avaliação pela equipe responsável"}, {"kind": "outcomes", "items": [{"label": "Aceite", "tone": "green", "icon": "check"}, {"label": "Recusa", "tone": "pink", "icon": "x"}]}, {"kind": "result", "value": "220", "label": "startups aprovadas"}]}, {"type": "designSystem", "title": "Design system criado para o fluxo", "intro": "Padrões visuais, componentes e estados de interação dos formulários: campos, validações, upload de arquivos, botões, controles, cards de seleção e navegação, com consistência entre desktop e mobile."}],
     gallery: [
       tela("a1791f97f94577d9b85ad8be7183e514f726330b.webp"),
