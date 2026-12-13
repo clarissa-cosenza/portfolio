@@ -384,7 +384,7 @@
           flush(first ? "" : "case-copy--after-media");
           return html;
         })()}
-        ${c.result ? `<p class="case-result page-shell">${esc(c.result)}</p>` : ""}
+        ${c.result ? `<section class="case-result page-shell"><p class="eyebrow">Resultado</p><p>${esc(c.result)}</p></section>` : ""}
         ${(c.research || []).length ? `<div class="case-research page-shell">${c.research.map(researchBlock).join("")}</div>` : ""}
         <section class="case-image-stream page-shell ${personasLayout ? "case-image-stream--bevents" : ""}">${stream}</section>
         ${cta}
