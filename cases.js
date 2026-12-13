@@ -107,8 +107,8 @@ window.CASES = [
     gallery: [
       tela("a1791f97f94577d9b85ad8be7183e514f726330b.webp"),
       { ...tela("startups-segmento-poster.webp", 2200, 1238), image: { url: "assets/ref/startups-segmento-poster.webp", video: "assets/ref/startups-segmento.mp4", width: 2200, height: 1238, alt: "Tela de escolha do segmento de atuação, rolando pela lista de segmentos até os botões de navegação" }, alt: "Tela de escolha do segmento de atuação, rolando pela lista de segmentos até os botões de navegação" },
-      tela("d7bb90db0ea62cee1fe5aed5d190845912f36cc1.webp"),
-      tela("65477628f885b697d86b92a759a4274da78398e2.webp"),
+      tela("startups-solucao.webp"),
+      tela("startups-tecnologia.webp"),
       tela("49ebed3b77e6d1a6b72224654a1cd9f1e246d7cc.webp"),
       tela("edba23e8b764b17d9fe55f874e7df051a8e56053.webp"),
       { ...tela("startups-revisao.webp", 2200, 1238), image: { url: "assets/ref/startups-revisao.webp", video: "assets/ref/startups-revisao.mp4", width: 2200, height: 1238, alt: "Tela de revisão da candidatura, rolando do topo até o botão de envio" }, alt: "Tela de revisão da candidatura, rolando do topo até o botão de envio" },
