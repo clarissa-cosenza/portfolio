@@ -104,8 +104,8 @@
         <div class="home-editorial-links"><a href="mailto:${EMAIL}">${EMAIL}</a><a href="${LINKEDIN}" target="_blank" rel="noreferrer">LinkedIn</a></div>
       </div>
       <div class="home-editorial-intro py-36">
-        <h2>Conecto experiência do usuário, estratégia e tecnologia para criar produtos digitais relevantes.</h2>
-        <p class="home-editorial-description">Trabalho na interseção entre Design e Produto, conectando experiência do usuário, estratégia e tecnologia para desenvolver soluções digitais relevantes.</p>
+        <h2>Designer de Produto</h2>
+        <p class="home-editorial-description">Da pesquisa com usuários à definição de estratégia, colaboro com times de tecnologia para criar produtos que geram valor para pessoas e negócios.</p>
         <a class="home-editorial-link" href="#portfolio">Conheça meu trabalho</a>
       </div>
       <div class="home-editorial-principles py-36">
