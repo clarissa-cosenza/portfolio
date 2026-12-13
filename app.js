@@ -46,6 +46,12 @@
   };
   const zoomable = (img, eager = false) => {
     const url = safeUrl(img?.url); if (!url) return "";
+    // A screen recording plays in place of the still: muted, looping, with the still as its poster (no autoplay for reduced motion)
+    const video = safeUrl(img.video);
+    if (video) {
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      return `<div class="zoomable-image is-video"><video src="${video}" poster="${url}" width="${+img.width || 1600}" height="${+img.height || 1000}" muted loop playsinline preload="metadata" ${still ? "controls" : "autoplay"} aria-label="${esc(img.alt)}"></video></div>`;
+    }
     const i = zoomables.push({ ...img, url }) - 1;
     return `<button class="zoomable-image" type="button" data-zoom="${i}" aria-label="Ampliar: ${esc(img.alt)}"><img src="${url}" alt="${esc(img.alt)}" width="${+img.width || 1600}" height="${+img.height || 1000}"${cropStyle(img.crop)} ${eager ? "" : 'loading="lazy"'} decoding="async"></button>`;
   };
