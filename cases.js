@@ -111,7 +111,7 @@ window.CASES = [
       tela("65477628f885b697d86b92a759a4274da78398e2.webp"),
       tela("49ebed3b77e6d1a6b72224654a1cd9f1e246d7cc.webp"),
       tela("edba23e8b764b17d9fe55f874e7df051a8e56053.webp"),
-      tela("36d1997987e3ea4792063c566a3812a5123e7054.webp"),
+      { ...tela("startups-revisao.webp", 2200, 1238), image: { url: "assets/ref/startups-revisao.webp", video: "assets/ref/startups-revisao.mp4", width: 2200, height: 1238, alt: "Tela de revisão da candidatura, rolando do topo até o botão de envio" }, alt: "Tela de revisão da candidatura, rolando do topo até o botão de envio" },
       tela("5cfa44c64161b3956972eee34232c63fcd61b1fe.webp"),
     ],
   },
