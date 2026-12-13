@@ -16,6 +16,8 @@
   };
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // Case paragraphs: **like this** marks the key phrases a skimming reader should catch
+  const rich = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
   const safeUrl = (u) => { u = String(u ?? ""); return /^(assets\/[\w./-]+|\/_blob\/[\w.-]+)$/.test(u) ? u : ""; };
   const tone = (t) => (TONES.some(([k]) => k === t) ? t : "violet");
   const slugify = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80) || "case";
@@ -369,7 +371,7 @@
         </section>
         ${(() => {
           // Sections can carry media shown right after their text, so a case can tell its story in order
-          const article = (s) => `<article class="case-text"><h2>${esc(s.title)}</h2><div>${(s.paragraphs || []).map((p) => `<p>${esc(p)}</p>`).join("")}</div></article>`;
+          const article = (s) => `<article class="case-text"><h2>${esc(s.title)}</h2><div>${(s.paragraphs || []).map((p) => `<p>${rich(p)}</p>`).join("")}</div></article>`;
           const media = (m) => m.block ? researchBlock(m.block) : `<figure class="case-inline-figure">${zoomable({ ...m.image, alt: m.alt || m.image?.alt })}${m.caption ? `<figcaption>${m.label ? `<strong>${esc(m.label)}</strong> ` : ""}${esc(m.caption)}</figcaption>` : ""}</figure>`;
           let html = "", buf = "", first = true;
           const flush = (cls) => { if (buf) { html += `<section class="case-copy page-shell ${cls}">${buf}</section>`; buf = ""; } };
@@ -505,6 +507,7 @@
                       <div class="cms-item-actions">${moveBtns(s.paragraphs, j, `sections.${i}.paragraphs`)}</div>
                     </div>`).join("")}
                   <button type="button" class="link-btn" data-act="add" data-kind="sections.${i}.paragraphs">+ Adicionar parágrafo</button>
+                  <small class="cms-hint">Use **asteriscos duplos** em volta de um trecho para deixá-lo em negrito.</small>
                 </div>`).join("")}
             </section>
 

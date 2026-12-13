@@ -1934,3 +1934,10 @@
 }
 @media (prefers-reduced-motion: reduce) { .ds-caret { animation: none; } }
 .ds-select-text { display: flex; align-items: center; min-width: 0; }
+
+/* key phrases in case paragraphs */
+.case-text p strong {
+  color: #171717;
+  font-weight: 600;
+}
+.cms-hint { display: block; margin-top: 6px; color: var(--color-muted); font-size: 13px; }
