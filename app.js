@@ -246,7 +246,7 @@
 
     const uploads = `<div class="ds-uploads">
       <div class="ds-upload ds-upload--empty">${ic("upload.svg")}<strong>Adicione seu arquivo</strong></div>
-      <div class="ds-upload"><div class="ds-upload-file">${ic("doc.svg", 40)}<div><strong class="is-ok">PitchDeckAbimed.pdf</strong><span>20 KB</span></div>${ic("delete.svg")}</div><p><u>Substituir arquivo</u> • <u>Fazer download</u></p></div>
+      <div class="ds-upload"><div class="ds-upload-file">${ic("doc.svg", 40)}<div><strong class="is-ok">PitchDeckVitalis.pdf</strong><span>20 KB</span></div>${ic("delete.svg")}</div><p><u>Substituir arquivo</u> • <u>Fazer download</u></p></div>
       <div class="ds-upload is-error"><div class="ds-upload-file">${ic("doc-error.svg", 40)}<div><strong>Document.pdf</strong><span>Falha no upload, tente novamente</span></div>${ic("delete.svg")}</div><p><u>Reenviar arquivo</u></p></div>
     </div>`;
 
