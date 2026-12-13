@@ -1941,3 +1941,21 @@
   font-weight: 600;
 }
 .cms-hint { display: block; margin-top: 6px; color: var(--color-muted); font-size: 13px; }
+
+/* course seal on a case cover (e.g. projects made for the Muda course) */
+.case-hero-cover { position: relative; }
+.case-badge {
+  position: absolute;
+  top: 0;
+  right: clamp(16px, 4vw, 48px);
+  z-index: 1;
+  display: block;
+  width: clamp(84px, 9vw, 124px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+  transform: translateY(-50%) rotate(-8deg);
+  transition: transform 300ms ease;
+}
+.case-badge img { display: block; width: 100%; height: 100%; }
+a.case-badge:hover { transform: translateY(-50%) rotate(4deg) scale(1.04); }
