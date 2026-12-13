@@ -50,7 +50,7 @@
     const video = safeUrl(img.video);
     if (video) {
       const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      return `<div class="zoomable-image is-video"><video src="${video}" poster="${url}" width="${+img.width || 1600}" height="${+img.height || 1000}" muted loop playsinline preload="metadata" ${still ? "controls" : "autoplay"} aria-label="${esc(img.alt)}"></video></div>`;
+      return `<div class="zoomable-image is-video"><video src="${video}" poster="${url}" width="${+img.width || 1600}" height="${+img.height || 1000}" muted loop playsinline preload="metadata" ${still ? "controls" : "data-autoplay"} aria-label="${esc(img.alt)}"></video></div>`;
     }
     const i = zoomables.push({ ...img, url }) - 1;
     return `<button class="zoomable-image" type="button" data-zoom="${i}" aria-label="Ampliar: ${esc(img.alt)}"><img src="${url}" alt="${esc(img.alt)}" width="${+img.width || 1600}" height="${+img.height || 1000}"${cropStyle(img.crop)} ${eager ? "" : 'loading="lazy"'} decoding="async"></button>`;
@@ -851,11 +851,24 @@
     if (sameRoute && html === lastHtml) return;
     app.innerHTML = html;
     lastHtml = html;
+    watchVideos();
     scrollTo(0, sameRoute ? y : 0);
     if (!sameRoute) animateQuote();
     if (route === "home" && (!sameRoute || Date.now() - homeIntroAt < 2500)) animateHome();
     lastRoute = route;
   }
+  // Screen recordings start from the beginning each time they come into view, and pause when they leave it
+  let videoObserver = null;
+  const watchVideos = () => {
+    videoObserver?.disconnect();
+    const vids = app.querySelectorAll("video[data-autoplay]");
+    if (!vids.length) return;
+    if (!("IntersectionObserver" in window)) { vids.forEach((v) => { v.autoplay = true; v.play?.().catch(() => {}); }); return; }
+    videoObserver = new IntersectionObserver((entries) => entries.forEach(({ target: v, isIntersecting }) => {
+      if (isIntersecting) { v.currentTime = 0; v.play().catch(() => {}); } else v.pause();
+    }), { threshold: 0.5 });
+    vids.forEach((v) => videoObserver.observe(v));
+  };
   addEventListener("hashchange", () => { if (!location.hash.startsWith("#admin")) { state.notice = ""; } render(); });
   render();
 
