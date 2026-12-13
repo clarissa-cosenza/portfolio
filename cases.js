@@ -106,7 +106,7 @@ window.CASES = [
     gallery: [
       tela("59c448aec9b60f6761fd09ebe41616cd57345a71.webp", 1859, 4096, "Design system criado para o fluxo"),
       tela("a1791f97f94577d9b85ad8be7183e514f726330b.webp"),
-      tela("f9d2c65044c89a411dffcb2dedc5b1c71301a1d9.webp"),
+      tela("startups-segmento.webp"),
       tela("d7bb90db0ea62cee1fe5aed5d190845912f36cc1.webp"),
       tela("65477628f885b697d86b92a759a4274da78398e2.webp"),
       tela("49ebed3b77e6d1a6b72224654a1cd9f1e246d7cc.webp"),
