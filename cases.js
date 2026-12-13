@@ -119,7 +119,7 @@ window.CASES = [
     id: "globoplay", slug: "globoplay", title: "Assinaturas e combos do Globoplay", year: "2026", dateLabel: "Outubro — 2026",
     summary: "Projeto conceitual que repensa como o Globoplay apresenta, recomenda e gerencia planos e combos, para que cada pessoa encontre a assinatura certa a partir do que gosta de assistir.",
     subtitle: "Redesenho da jornada de escolha e gerenciamento de assinaturas em um streaming com oferta híbrida: gratuita, paga e com add-ons de parceiros.",
-    badge: { url: "assets/ref/selo-muda.webp", alt: "Selo do curso Muda: projeto desenvolvido no curso", href: "https://ux-design.muda.la/" },
+    badge: { url: "assets/ref/selo-muda-2x.webp", alt: "Selo do curso Muda: projeto desenvolvido no curso", href: "https://ux-design.muda.la/" },
     cover: { url: "assets/ref/globoplay-mock-vitrine.webp", width: 3840, height: 2349, alt: "Capa do case Assinaturas e combos do Globoplay: vitrine de planos por perfil de consumo", crop: { x: 50, y: 10 } },
     cardImage: { url: "assets/ref/globoplay-mock-card.webp", width: 3840, height: 3840, alt: "" },
     tags: [{ label: "Web", tone: "blue" }, { label: "UX Research", tone: "violet" }, { label: "Assinatura", tone: "green" }, { label: "Monetização", tone: "amber" }],
