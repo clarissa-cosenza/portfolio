@@ -184,7 +184,7 @@
     const card = (label, body, wide = false) => `<section class="ds-card${wide ? " ds-card--wide" : ""}"><h3 class="ds-label">${label}</h3>${body}</section>`;
     // one form field: state = default | focus | filled | error
     const field = ({ label, state, value = "", placeholder = "", counter = "", info = false, kind = "text", msg = "" }) => {
-      const caret = state === "focus" ? '<span class="ds-caret"></span>' : "";
+      const caret = state === "focus" && kind !== "select" ? '<span class="ds-caret"></span>' : "";  // a select has no text cursor
       const text = value ? `<span class="ds-value">${value}${caret}</span>` : `<span class="ds-placeholder">${placeholder}</span>${caret}`;
       const after = state === "filled" ? ic("check.svg") : state === "error" ? ic("error.svg") : '<span class="ds-icon-gap"></span>';
       let control;
